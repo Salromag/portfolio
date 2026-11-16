@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, HostListener, effect, inject, signal } from '@angular/core';
-import { LanguageService } from '../../core/language.service';
+import { LANGUAGES, LanguageService } from '../../core/language.service';
 import { ThemeService } from '../../core/theme.service';
 
 @Component({
@@ -14,6 +14,8 @@ import { ThemeService } from '../../core/theme.service';
 export class SiteHeader {
   protected readonly i18n = inject(LanguageService);
   protected readonly theme = inject(ThemeService);
+
+  protected readonly languages = LANGUAGES;
 
   protected readonly scrolled = signal(false);
   protected readonly open = signal(false);

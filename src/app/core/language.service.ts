@@ -3,6 +3,30 @@ import { CONTENT, Lang, PROFILE, PortfolioContent } from './content';
 
 const STORAGE_KEY = 'salvador.portfolio.lang';
 
+export interface LanguageOption {
+  code: Lang;
+  /** Short label for the header switcher. */
+  short: string;
+  /** Endonym, used for the screen-reader announcement. */
+  name: string;
+}
+
+export const LANGUAGES: readonly LanguageOption[] = [
+  { code: 'es', short: 'ES', name: 'Español' },
+  { code: 'en', short: 'EN', name: 'English' },
+  { code: 'ca', short: 'VAL', name: 'Valencià' },
+];
+
+/**
+ * Valencian is a variant of Catalan, so the document says so: `ca-valencia` is a
+ * valid BCP 47 tag and degrades to plain `ca` where the variant is unknown.
+ */
+const HTML_LANG: Record<Lang, string> = {
+  es: 'es',
+  en: 'en',
+  ca: 'ca-valencia',
+};
+
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   private readonly _lang = signal<Lang>(detectInitialLang());
@@ -13,6 +37,11 @@ export class LanguageService {
   /** The full dictionary for the active language. */
   readonly content = computed<PortfolioContent>(() => CONTENT[this._lang()]);
 
+  /** Endonym of the active language, for the live region. */
+  readonly languageName = computed(
+    () => LANGUAGES.find((option) => option.code === this._lang())?.name ?? '',
+  );
+
   readonly profile = PROFILE;
 
   constructor() {
@@ -21,7 +50,7 @@ export class LanguageService {
       const lang = this._lang();
       const { meta } = CONTENT[lang];
 
-      document.documentElement.lang = lang;
+      document.documentElement.lang = HTML_LANG[lang];
       document.title = meta.title;
       document
         .querySelector('meta[name="description"]')
@@ -39,26 +68,30 @@ export class LanguageService {
     this._lang.set(lang);
   }
 
-  toggle(): void {
-    this._lang.update((current) => (current === 'es' ? 'en' : 'es'));
-  }
-
   is(lang: Lang): boolean {
     return this._lang() === lang;
   }
+}
+
+function isLang(value: string | null): value is Lang {
+  return value === 'es' || value === 'en' || value === 'ca';
 }
 
 /** Stored preference first, then the brows(er) language, then Spanish. */
 function detectInitialLang(): Lang {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === 'es' || stored === 'en') {
+    if (isLang(stored)) {
       return stored;
     }
   } catch {
     // Ignore: fall through to navigator detection.
   }
 
-  const preferred = navigator.languages?.[0] ?? navigator.language ?? 'es';
-  return preferred.toLowerCase().startsWith('es') ? 'es' : 'en';
+  const preferred = (navigator.languages?.[0] ?? navigator.language ?? 'es').toLowerCase();
+
+  if (preferred.startsWith('ca') || preferred.startsWith('val')) {
+    return 'ca';
+  }
+  return preferred.startsWith('es') ? 'es' : 'en';
 }

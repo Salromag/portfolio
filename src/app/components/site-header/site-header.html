@@ -16,25 +16,22 @@
 
     <div class="head__actions">
       <div class="lang" role="group" [attr.aria-label]="i18n.content().ui.language">
-        <button
-          type="button"
-          class="lang__btn"
-          [class.is-active]="i18n.is('es')"
-          [attr.aria-pressed]="i18n.is('es')"
-          (click)="i18n.set('es')"
-        >
-          ES
-        </button>
-        <span class="lang__sep" aria-hidden="true">/</span>
-        <button
-          type="button"
-          class="lang__btn"
-          [class.is-active]="i18n.is('en')"
-          [attr.aria-pressed]="i18n.is('en')"
-          (click)="i18n.set('en')"
-        >
-          EN
-        </button>
+        @for (option of languages; track option.code) {
+          <button
+            type="button"
+            class="lang__btn"
+            [class.is-active]="i18n.is(option.code)"
+            [attr.aria-pressed]="i18n.is(option.code)"
+            [attr.lang]="option.code === 'ca' ? 'ca-valencia' : option.code"
+            [attr.title]="option.name"
+            (click)="i18n.set(option.code)"
+          >
+            {{ option.short }}
+          </button>
+          @if (!$last) {
+            <span class="lang__sep" aria-hidden="true">/</span>
+          }
+        }
       </div>
 
       <button
@@ -62,7 +59,7 @@
     </div>
   </div>
 
-  <p class="sr-only" aria-live="polite">{{ i18n.content().ui.language }}: {{ i18n.is('es') ? 'Español' : 'English' }}</p>
+  <p class="sr-only" aria-live="polite">{{ i18n.content().ui.language }}: {{ i18n.languageName() }}</p>
 </header>
 
 <div id="site-menu" class="drawer" [class.is-open]="open()" [attr.aria-hidden]="!open()">
@@ -80,6 +77,6 @@
     <a class="drawer__mail link-underline" [href]="'mailto:' + i18n.profile.email">
       {{ i18n.profile.email }}
     </a>
-    <span class="drawer__place">{{ i18n.profile.location }}</span>
+    <span class="drawer__place">{{ i18n.content().place }}</span>
   </div>
 </div>

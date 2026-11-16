@@ -5,7 +5,7 @@
  * The Japanese text is decorative (kanji / kana accents), not translated content.
  */
 
-export type Lang = 'es' | 'en';
+export type Lang = 'es' | 'en' | 'ca';
 
 export interface NavItem {
   /** Visible label in the active language. */
@@ -51,6 +51,8 @@ export interface Fact {
 
 export interface PortfolioContent {
   meta: { title: string; description: string };
+  /** Where the studio is, spelled the way each language spells it. */
+  place: string;
   nav: NavItem[];
   ui: {
     navLabel: string;
@@ -116,8 +118,6 @@ export interface PortfolioContent {
 
 export const PROFILE = {
   name: 'Salva Romero',
-  location: 'Valencia, ES',
-  // Placeholder: swap it for your real address before publishing.
   email: 'salromagu@gmail.com',
   socials: [
     { label: 'GitHub', handle: '@Salromag', href: 'https://github.com/Salromag' },
@@ -126,8 +126,8 @@ export const PROFILE = {
       handle: 'in/salva-romero-aguilar',
       href: 'https://www.linkedin.com/in/salva-romero-aguilar/',
     },
-    { label: 'Npm', handle: '~salromagu', href: 'https://www.npmjs.com/~salromagu' },
-    { label: 'Email', handle: 'salromagu@gmail.com', href: 'salromagu@gmail.co' },
+    { label: 'npm', handle: '~salromagu', href: 'https://www.npmjs.com/~salromagu' },
+    { label: 'Email', handle: 'salromagu@gmail.com', href: 'mailto:salromagu@gmail.com' },
   ],
 };
 
@@ -138,6 +138,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       description:
         'Salva Romero, desarrollador frontend con diez años de experiencia en Angular, formularios dinámicos y librerías open source publicadas en npm.',
     },
+    place: 'Valencia, ES',
     nav: [
       { label: 'Inicio', href: '#inicio', kanji: '序' },
       { label: 'Sobre mí', href: '#sobre-mi', kanji: '私' },
@@ -315,6 +316,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       description:
         'Salva Romero, a frontend developer with ten years of experience in Angular, dynamic forms and open-source libraries published on npm.',
     },
+    place: 'Valencia, Spain',
     nav: [
       { label: 'Home', href: '#inicio', kanji: '序' },
       { label: 'About', href: '#sobre-mi', kanji: '私' },
@@ -483,6 +485,185 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       note: 'Made with negative space, in Valencia.',
       rights: 'All rights reserved.',
       toTop: 'Back to top',
+    },
+  },
+
+  ca: {
+    meta: {
+      title: 'Salva Romero — Desenvolupador frontend',
+      description:
+        'Salva Romero, desenvolupador frontend amb deu anys d’experiència en Angular, formularis dinàmics i llibreries open source publicades en npm.',
+    },
+    place: 'València, ES',
+    nav: [
+      { label: 'Inici', href: '#inicio', kanji: '序' },
+      { label: 'Sobre mi', href: '#sobre-mi', kanji: '私' },
+      { label: 'Treballs', href: '#trabajos', kanji: '作' },
+      { label: 'Ferramentes', href: '#herramientas', kanji: '具' },
+      { label: 'Contacte', href: '#contacto', kanji: '信' },
+    ],
+    ui: {
+      navLabel: 'Navegació principal',
+      language: 'Idioma',
+      menu: 'Obrir menú',
+      close: 'Tancar menú',
+      skipToContent: 'Saltar al contingut',
+      themeDark: 'Activar tema fosc',
+      themeLight: 'Activar tema clar',
+      workTabs: 'Categories de treballs',
+    },
+    hero: {
+      kicker: 'Desenvolupador frontend — València, ES',
+      nameKana: 'サルバ・ロメロ',
+      tagline: 'Interfícies que respiren.',
+      lead:
+        'Deu anys construint producte digital amb criteri: menys soroll, més intenció. Treballe entre Figma i el navegador cuidant tipografia, accessibilitat i rendiment, i mantinc diverses llibreries d’Angular publicades en npm.',
+      ctaWork: 'Vore treballs',
+      ctaContact: 'Parlem',
+      scroll: 'Llisca',
+      est: 'Des de 2015',
+    },
+    about: {
+      label: 'Sobre mi',
+      kanji: '私',
+      vertical: 'について',
+      title: 'Menys soroll, més intenció.',
+      paragraphs: [
+        'Sóc Salva Romero, desenvolupador frontend amb deu anys d’experiència. Vaig començar maquetant llocs a mà i he acabat construint aplicacions Angular, sistemes de disseny i llibreries que altres equips instal·len des de npm.',
+        'M’especialitze en Angular i en disseny de components: APIs que no necessiten manual, formularis que es generen a partir d’un esquema i paquets que es publiquen amb versionat semàntic.',
+        'Treballe bé on disseny i codi comparteixen taula: revise, documente i deixe el projecte millor de com el vaig trobar.',
+      ],
+      factsLabel: 'Dades ràpides',
+      facts: [
+        { label: 'Base', value: 'València, ES' },
+        { label: 'Experiència', value: '10 anys' },
+        { label: 'Enfocament', value: 'Angular · Llibreries' },
+        { label: 'Estat', value: 'Obert a projectes' },
+      ],
+    },
+    work: {
+      label: 'Treballs',
+      kanji: '仕事',
+      vertical: 'せいか',
+      title: 'Treballs seleccionats',
+      note: 'Llibreries que altres equips instal·len amb npm i webs que hui sostenen negocis reals. Codi que pots llegir, demos que pots provar i llocs que pots visitar.',
+      groups: [
+        {
+          id: 'open-source',
+          kanji: '源',
+          label: 'Open source',
+          note: 'Llibreries i ferramentes amb el codi obert: dos paquets en npm i dos utilitats de navegador amb demo en GitHub Pages.',
+          projects: [
+            {
+              index: '01',
+              kanji: '型',
+              name: 'ngx-mat-form',
+              year: '2025',
+              role: 'Llibreria Angular · Open source',
+              summary:
+                'Formularis dinàmics per a Angular: descrius el formulari amb un esquema JSON i la llibreria genera els camps d’Angular Material amb la seua aparença i les seues validacions, sense escriure plantilles a mà.',
+              tags: ['Angular', 'Angular Material', 'Reactive Forms', 'npm'],
+              href: 'https://github.com/Salromag/ngx-mat-form',
+            },
+            {
+              index: '02',
+              kanji: '報',
+              name: 'ngx-alertifying',
+              year: '2023',
+              role: 'Llibreria Angular · Open source',
+              summary:
+                'Llibreria d’alertes i notificacions per a aplicacions Angular, amb estils propis i compatibilitat amb Material i Bootstrap. Publicada en npm i mantinguda amb versionat semàntic.',
+              tags: ['Angular', 'TypeScript', 'Material', 'npm'],
+              href: 'https://github.com/Salromag/ngx-alertifying',
+            },
+            {
+              index: '03',
+              kanji: '察',
+              name: 'hover-inspector',
+              year: '2025',
+              role: 'Ferramenta de navegador · Open source',
+              summary:
+                'Overlay que s’injecta en qualsevol pàgina per a inspeccionar amb detall l’element davall el cursor i copiar-ne els estils al porta-retalls, sense obrir les DevTools.',
+              tags: ['JavaScript', 'DOM', 'CSS', 'DevTools'],
+              href: 'https://github.com/Salromag/hover-inspector',
+            },
+            {
+              index: '04',
+              kanji: '色',
+              name: 'palette-inspector',
+              year: '2025',
+              role: 'Ferramenta de navegador · Open source',
+              summary:
+                'Extrau la paleta de colors de la pàgina que estàs veient: agrupa els colors realment usats i els deixa llestos per a copiar-los en el teu disseny o en les teues variables CSS.',
+              tags: ['JavaScript', 'CSS', 'Color', 'GitHub Pages'],
+              href: 'https://github.com/Salromag/palette-inspector',
+            },
+          ],
+        },
+        {
+          id: 'clientes',
+          kanji: '客',
+          label: 'Clients',
+          note: 'Webs a mida per a negocis: disseny, desenvolupament i publicació, de principi a fi.',
+          projects: [
+            {
+              index: '01',
+              kanji: '家',
+              name: 'Reformas Benlloch',
+              site: 'reformasbenlloch.es',
+              role: 'Web corporativa · Reformes integrals',
+              summary:
+                'Web per a una empresa de reformes integrals a Llíria (València): servicis de cuina i bany, treballs realitzats i una manera directa de demanar pressupost. To proper i lectura còmoda al mòbil.',
+              tags: ['Angular', 'Disseny web', 'Responsive'],
+              href: 'https://reformasbenlloch.es/',
+            },
+          ],
+        },
+      ],
+    },
+    skills: {
+      label: 'Ferramentes',
+      kanji: '道具',
+      vertical: 'どうぐ',
+      title: 'Amb què treballe',
+      note: 'Un ofici, quatre calaixos. El que use a diari i el que defense en cada entrega.',
+      groups: [
+        {
+          kanji: '言語',
+          title: 'Llenguatges',
+          items: ['TypeScript', 'JavaScript (ES2023)', 'HTML', 'SCSS'],
+        },
+        {
+          kanji: '枠組',
+          title: 'Frameworks i llibreries',
+          items: ['Angular', 'Angular Material', 'RxJS', 'Signals'],
+        },
+        {
+          kanji: '道具',
+          title: 'Ferramentes',
+          items: ['Git', 'npm', 'Vite', 'Storybook', 'Playwright', 'Figma'],
+        },
+        {
+          kanji: '作法',
+          title: 'Bones pràctiques',
+          items: ['Accessibilitat WCAG AA', 'Core Web Vitals', 'Versionat semàntic', 'Proves'],
+        },
+      ],
+    },
+    contact: {
+      label: 'Contacte',
+      kanji: '連絡',
+      vertical: 'れんらく',
+      title: 'Parlem.',
+      lead: 'Tens un projecte, una idea a mig dibuixar o un dubte sobre alguna de les meues llibreries? Escriu-me: ho llisc tot.',
+      mailLabel: 'Escriu-me a',
+      socialsLabel: 'Troba’m en',
+      note: 'Respong en 24–48 h. Sense formalitats.',
+    },
+    footer: {
+      note: 'Fet amb espai negatiu, a València.',
+      rights: 'Tots els drets reservats.',
+      toTop: 'Tornar a dalt',
     },
   },
 };

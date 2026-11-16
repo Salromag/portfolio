@@ -297,6 +297,28 @@
   .burger {
     display: flex;
   }
+
+  /* Three language labels need room: tighten the header before it wraps. */
+  .head__actions {
+    gap: 0.85rem;
+  }
+
+  .lang {
+    gap: 0.3rem;
+  }
+
+  .brand__name {
+    font-size: 0.64rem;
+    letter-spacing: 0.22em;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Below this the mark alone carries the brand, and the language switch breathes. */
+  .brand__name {
+    display: none;
+  }
 }
 
 @media (min-width: 901px) {

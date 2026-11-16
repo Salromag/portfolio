@@ -1,6 +1,6 @@
 # 間 · Portfolio
 
-Portfolio personal bilingüe (ES / EN) de **Salva Romero**, desarrollador frontend con diez años de
+Portfolio personal trilingüe (ES / EN / VAL) de **Salva Romero**, desarrollador frontend con diez años de
 experiencia en Angular, formularios dinámicos y librerías open source. Estética japonesa de tinta y
 pincel: papel washi, sumi, un único acento bermellón y un enso dibujado a trazo.
 
@@ -44,6 +44,7 @@ Todo el texto vive en **`src/app/core/content.ts`**. No hay cadenas sueltas por 
 | Nombre, email, ubicación, redes    | `PROFILE`                                 |
 | Textos en español                  | `CONTENT.es`                              |
 | Textos en inglés                   | `CONTENT.en`                              |
+| Textos en valencià                 | `CONTENT.ca`                              |
 | Proyectos (grupos, título, año/`site`, tags, URL) | `CONTENT.<idioma>.work.groups` |
 | Secciones del menú                 | `CONTENT.<idioma>.nav`                    |
 | Habilidades                        | `CONTENT.<idioma>.skills.groups`          |
@@ -92,9 +93,23 @@ numeración y el estado activo se calculan solos.
 
 ### Idiomas
 
-`LanguageService` (en `src/app/core/language.service.ts`) guarda el idioma en `localStorage`,
-lo detecta desde `navigator.languages` la primera vez y actualiza `<html lang>`, el `<title>` y
-la meta description al cambiar. El toggle ES / EN está en la cabecera y también en el menú móvil.
+Tres idiomas: castellano, inglés y **valencià**. `LanguageService`
+(`src/app/core/language.service.ts`) guarda la elección en `localStorage`, la detecta desde
+`navigator.languages` la primera vez y actualiza `<html lang>`, el `<title>` y la meta description
+al cambiar. El selector **ES / EN / VAL** está en la cabecera (en el menú móvil solo hay
+navegación).
+
+`LANGUAGES` (en el mismo archivo, exportado) define las tres opciones con su etiqueta corta y su
+endónimo; el componente de la cabecera solo recorre ese array, así que **añadir un idioma es
+añadir un objeto ahí y un bloque en `CONTENT`**.
+
+Detalles que no son obvios:
+
+- El valenciano es una variante del catalán, así que el documento se marca como
+  `lang="ca-valencia"` (etiqueta BCP 47 válida, que degrada a `ca` donde no se reconozca la
+  variante). El mapa `HTML_LANG` traduce el código interno al atributo.
+- Cada botón del selector lleva su propio `lang`, para que el lector de pantalla pronuncie «VAL»
+  como valenciano y no con la fonética del idioma activo.
 
 ### Tema claro y oscuro (夜)
 

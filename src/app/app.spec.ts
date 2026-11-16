@@ -31,6 +31,18 @@ describe('App', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Selected work');
   });
 
+  it('switches to Valencian and tags the document as ca-valencia', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    TestBed.inject(LanguageService).set('ca');
+    await fixture.whenStable();
+
+    expect(document.documentElement.lang).toBe('ca-valencia');
+    expect(document.title).toBe('Salva Romero — Desenvolupador frontend');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Treballs seleccionats');
+  });
+
   it('applies the chosen theme to the document element', async () => {
     // index.html is not part of the test DOM, so provide the meta tag the service updates.
     const meta = document.createElement('meta');
