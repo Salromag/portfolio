@@ -1,0 +1,22 @@
+<div class="ink" aria-hidden="true">
+  @for (mark of marks; track $index) {
+    <span
+      class="ink__mark"
+      [style.--x]="mark.x + '%'"
+      [style.--y]="mark.y + '%'"
+      [style.--w]="mark.stroke.width * mark.scale + 'px'"
+      [style.--h]="mark.stroke.height * mark.scale + 'px'"
+      [style.--depth]="mark.depth"
+      [style.--rot]="mark.rotation + 'deg'"
+      [style.--flip]="mark.flip"
+    >
+      <svg
+        class="ink__stroke"
+        [attr.viewBox]="'0 0 ' + mark.stroke.width + ' ' + mark.stroke.height"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <path [attr.d]="mark.stroke.d" fill="currentColor" />
+      </svg>
+    </span>
+  }
+</div>

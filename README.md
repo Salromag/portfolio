@@ -146,7 +146,7 @@ src/
    │  └─ reveal.directive.ts       aparición al hacer scroll (IntersectionObserver)
    ├─ components/
    │  ├─ site-header/              navegación, toggle de idioma, menú móvil
-   │  ├─ sakura-layer/             flores de fondo con parallax
+   │  ├─ ink-layer/                pinceladas de fondo con parallax
    │  └─ site-footer/
    └─ sections/
       ├─ hero/                     nombre, enso 円相 y llamadas a la acción
@@ -156,7 +156,8 @@ src/
       ├─ skills/                   cuatro grupos de herramientas
       └─ contact/                  email, redes y banda seigaiha 青海波
 tools/
-└─ enso-gen.mjs                    genera el trazo del enso
+├─ enso-gen.mjs                    genera el trazo del enso
+└─ stroke-gen.mjs                   genera las pinceladas del fondo
 ```
 
 ---
@@ -181,8 +182,8 @@ Detalles de la estética:
 
 - **円相 (enso)** en el hero: trazo de pincel con grosor variable, generado por
   `tools/enso-gen.mjs`, con un giro lentísimo de 150 s.
-- **桜 (sakura)**: ocho flores al fondo, en aguada y con opacidad muy baja, cada una a su
-  profundidad de parallax (ver abajo).
+- **筆 (pinceladas)**: trazos sueltos al fondo, con grosor variable y opacidad muy baja, cada uno
+  a su profundidad de parallax (ver abajo).
 - **Pinceladas**: el filete de cada sección, el subrayado de los enlaces y el indicador de las
   pestañas son un mismo trazo irregular, aplicado como `mask` para que tome el color del texto.
 - **間 (ma)**: el hueco es parte del diseño; las secciones respiran con `--section-y`.
@@ -218,23 +219,32 @@ node tools/enso-gen.mjs     # reescribe src/app/sections/hero/enso.path.ts
 La rugosidad del borde no está en el path, sino en un filtro SVG del componente
 (`feTurbulence` + `feDisplacementMap`), que es lo que hace que parezca tinta sobre papel.
 
-### La capa de sakura
+### La capa de tinta (筆)
 
-`SakuraLayer` (`src/app/components/sakura-layer/`) pinta ocho flores repartidas por el alto del
-documento, con la misma idea de aguada: un gradiente radial que va de color a transparente, de
-modo que el pétalo se desvanece en la punta en lugar de tener borde.
+`InkLayer` (`src/app/components/ink-layer/`) pinta una serie de pinceladas sueltas repartidas por
+el alto del documento, casi todas entrando desde los márgenes.
 
-- Cada flor tiene su `--depth` (0,09–0,3). El componente escribe un único `--sy` con el scroll
-  (dentro de un `requestAnimationFrame`, con listener pasivo) y cada flor se desplaza
+Los trazos no son líneas: `tools/stroke-gen.mjs` recorre una línea central (una bézier cuadrática)
+y desplaza dos bordes a izquierda y derecha según un perfil de grosor. Así el trazo arranca
+grueso, hace un poco de barriga y muere en punta, como una pincelada de verdad. Son tres formas
+compartidas, que se reutilizan girando, reflejando y escalando.
+
+```bash
+node tools/stroke-gen.mjs   # reescribe src/app/components/ink-layer/strokes.path.ts
+```
+
+- Cada marca tiene su `--depth` (0,1–0,3). El componente escribe un único `--sy` con el scroll
+  (dentro de un `requestAnimationFrame`, con listener pasivo) y cada marca se desplaza
   `scrollY × depth`. Así las lejanas se quedan atrás y las cercanas acompañan.
-- El parallax usa la propiedad `translate`, no `transform`: así no se pelea con la animación de
-  balanceo, que sí usa `transform`.
+- El parallax usa la propiedad `translate`, no `transform`: así no se pelea con la rotación, que
+  sí usa `transform`.
 - Con `prefers-reduced-motion` no se registra ningún listener y la capa se queda quieta.
-- El color sale del token `--sakura` de cada tema. El gradiente del pétalo usa `currentColor`, y
-  por eso el color se hereda del contenedor `.sakura`: si se heredara del `<defs>`, saldría negro.
-- En oscuro el token sube de saturación y alfa, porque un rosa con poca alfa sobre negro se
-  convierte en gris y las flores dejan de leerse.
-- En móvil se escalan al 62 %, que en píxeles de teléfono ocupan mucho más.
+- El color sale del token `--ink-mark` de cada tema (tinta al 8 % en claro, un poco menos en
+  oscuro porque las marcas claras sobre sumi se leen más).
+- En móvil se escalan al 50 %, que en píxeles de teléfono ocupan mucho más.
+
+Para cambiar la cantidad o la posición de las pinceladas, edita el array `marks` del componente:
+cada entrada elige forma, posición (en % del documento), tamaño, profundidad y giro.
 
 ---
 

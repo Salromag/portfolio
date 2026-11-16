@@ -30,8 +30,8 @@
   --grain-blend: multiply;
   --grain-opacity: 0.42;
 
-  /* 桜 — background blossoms: faint, but they must still be seen on paper. */
-  --sakura: rgba(178, 58, 43, 0.22);
+  /* 筆 — brush marks on the background paper */
+  --ink-mark: rgba(25, 24, 20, 0.08);
 
   /* type */
   --font-display: 'Yuji Boku', 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho',
@@ -79,9 +79,8 @@
   --grain-blend: screen;
   --grain-opacity: 0.22;
 
-  /* Over near-black, a low-alpha pink collapses to grey, so the dark theme
-     gets a touch more saturation and alpha to still read as blossom. */
-  --sakura: rgba(252, 176, 196, 0.22);
+  /* Light marks read stronger on sumi, so they stay a touch below the light theme. */
+  --ink-mark: rgba(241, 235, 223, 0.07);
 }
 
 /* ==========================================================================
