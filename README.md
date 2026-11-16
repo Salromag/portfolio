@@ -131,6 +131,7 @@ src/
    │  └─ reveal.directive.ts       aparición al hacer scroll (IntersectionObserver)
    ├─ components/
    │  ├─ site-header/              navegación, toggle de idioma, menú móvil
+   │  ├─ sakura-layer/             flores de fondo con parallax
    │  └─ site-footer/
    └─ sections/
       ├─ hero/                     nombre, enso 円相 y llamadas a la acción
@@ -165,6 +166,8 @@ Detalles de la estética:
 
 - **円相 (enso)** en el hero: trazo de pincel con grosor variable, generado por
   `tools/enso-gen.mjs`, con un giro lentísimo de 150 s.
+- **桜 (sakura)**: ocho flores al fondo, en aguada y con opacidad muy baja, cada una a su
+  profundidad de parallax (ver abajo).
 - **Pinceladas**: el filete de cada sección, el subrayado de los enlaces y el indicador de las
   pestañas son un mismo trazo irregular, aplicado como `mask` para que tome el color del texto.
 - **間 (ma)**: el hueco es parte del diseño; las secciones respiran con `--section-y`.
@@ -199,6 +202,24 @@ node tools/enso-gen.mjs     # reescribe src/app/sections/hero/enso.path.ts
 
 La rugosidad del borde no está en el path, sino en un filtro SVG del componente
 (`feTurbulence` + `feDisplacementMap`), que es lo que hace que parezca tinta sobre papel.
+
+### La capa de sakura
+
+`SakuraLayer` (`src/app/components/sakura-layer/`) pinta ocho flores repartidas por el alto del
+documento, con la misma idea de aguada: un gradiente radial que va de color a transparente, de
+modo que el pétalo se desvanece en la punta en lugar de tener borde.
+
+- Cada flor tiene su `--depth` (0,09–0,3). El componente escribe un único `--sy` con el scroll
+  (dentro de un `requestAnimationFrame`, con listener pasivo) y cada flor se desplaza
+  `scrollY × depth`. Así las lejanas se quedan atrás y las cercanas acompañan.
+- El parallax usa la propiedad `translate`, no `transform`: así no se pelea con la animación de
+  balanceo, que sí usa `transform`.
+- Con `prefers-reduced-motion` no se registra ningún listener y la capa se queda quieta.
+- El color sale del token `--sakura` de cada tema. El gradiente del pétalo usa `currentColor`, y
+  por eso el color se hereda del contenedor `.sakura`: si se heredara del `<defs>`, saldría negro.
+- En oscuro el token sube de saturación y alfa, porque un rosa con poca alfa sobre negro se
+  convierte en gris y las flores dejan de leerse.
+- En móvil se escalan al 62 %, que en píxeles de teléfono ocupan mucho más.
 
 ---
 

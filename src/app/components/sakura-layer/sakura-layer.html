@@ -1,0 +1,35 @@
+<div class="sakura" aria-hidden="true">
+  <!-- One wash gradient for every petal: solid at the heart, gone at the tip. -->
+  <svg class="sakura__defs">
+    <defs>
+      <radialGradient id="sakura-wash" cx="50%" cy="50%" r="54%">
+        <stop offset="0%" stop-color="currentColor" stop-opacity="0.85" />
+        <stop offset="55%" stop-color="currentColor" stop-opacity="0.4" />
+        <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+  </svg>
+
+  @for (blossom of blossoms; track $index) {
+    <span
+      class="sakura__blossom"
+      [style.--x]="blossom.x + '%'"
+      [style.--y]="blossom.y + '%'"
+      [style.--size]="blossom.size + 'px'"
+      [style.--depth]="blossom.depth"
+      [style.--rot]="blossom.rotation + 'deg'"
+      [style.--delay]="$index * -2.7 + 's'"
+    >
+      <svg class="sakura__flower" viewBox="0 0 100 100">
+        @for (angle of petals; track angle) {
+          <path
+            [attr.transform]="'rotate(' + angle + ' 50 50)'"
+            d="M50 50 C34 42 28 22 36 10 C42 2 48 6 50 12 C52 6 58 2 64 10 C72 22 66 42 50 50 Z"
+            fill="url(#sakura-wash)"
+          />
+        }
+        <circle cx="50" cy="50" r="4" fill="currentColor" opacity="0.5" />
+      </svg>
+    </span>
+  }
+</div>

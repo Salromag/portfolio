@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, HostListener, inject, signal } from '@angular/core';
 import { LanguageService } from './core/language.service';
 import { SiteHeader } from './components/site-header/site-header';
+import { SakuraLayer } from './components/sakura-layer/sakura-layer';
 import { Hero } from './sections/hero/hero';
 import { About } from './sections/about/about';
 import { Work } from './sections/work/work';
@@ -10,7 +11,7 @@ import { SiteFooter } from './components/site-footer/site-footer';
 
 @Component({
   selector: 'app-root',
-  imports: [SiteHeader, Hero, About, Work, Skills, Contact, SiteFooter],
+  imports: [SiteHeader, SakuraLayer, Hero, About, Work, Skills, Contact, SiteFooter],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

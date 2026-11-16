@@ -1,5 +1,12 @@
 :host {
+  position: relative;
   display: block;
+}
+
+/* The blossom layer sits behind everything inside the page. */
+main {
+  position: relative;
+  z-index: 1;
 }
 
 .scroll-progress {
