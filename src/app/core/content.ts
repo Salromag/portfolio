@@ -219,28 +219,6 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
               tags: ['Angular', 'TypeScript', 'Material', 'npm'],
               href: 'https://github.com/Salromag/ngx-alertifying',
             },
-            {
-              index: '03',
-              kanji: '察',
-              name: 'hover-inspector',
-              year: '2025',
-              role: 'Herramienta de navegador · Open source',
-              summary:
-                'Overlay que se inyecta en cualquier página para inspeccionar en detalle el elemento bajo el cursor y copiar sus estilos al portapapeles, sin abrir las DevTools.',
-              tags: ['JavaScript', 'DOM', 'CSS', 'DevTools'],
-              href: 'https://github.com/Salromag/hover-inspector',
-            },
-            {
-              index: '04',
-              kanji: '色',
-              name: 'palette-inspector',
-              year: '2025',
-              role: 'Herramienta de navegador · Open source',
-              summary:
-                'Extrae la paleta de colores de la página que estés viendo: agrupa los colores realmente usados y los deja listos para copiar en tu diseño o en tus variables CSS.',
-              tags: ['JavaScript', 'CSS', 'Color', 'GitHub Pages'],
-              href: 'https://github.com/Salromag/palette-inspector',
-            },
           ],
         },
         {
@@ -396,28 +374,6 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
                 'Alert and notification library for Angular applications, with its own styles and Material and Bootstrap compatibility. Published on npm and maintained with semantic versioning.',
               tags: ['Angular', 'TypeScript', 'Material', 'npm'],
               href: 'https://github.com/Salromag/ngx-alertifying',
-            },
-            {
-              index: '03',
-              kanji: '察',
-              name: 'hover-inspector',
-              year: '2025',
-              role: 'Browser tool · Open source',
-              summary:
-                'An overlay injected into any page that inspects the element under the cursor in detail and copies its styles to the clipboard — without opening DevTools.',
-              tags: ['JavaScript', 'DOM', 'CSS', 'DevTools'],
-              href: 'https://github.com/Salromag/hover-inspector',
-            },
-            {
-              index: '04',
-              kanji: '色',
-              name: 'palette-inspector',
-              year: '2025',
-              role: 'Browser tool · Open source',
-              summary:
-                'Extracts the colour palette of the page you are looking at: groups the colours actually in use and leaves them ready to paste into your design or your CSS variables.',
-              tags: ['JavaScript', 'CSS', 'Color', 'GitHub Pages'],
-              href: 'https://github.com/Salromag/palette-inspector',
             },
           ],
         },
