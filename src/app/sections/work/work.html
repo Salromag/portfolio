@@ -36,6 +36,7 @@
     @for (group of groups(); track group.id) {
       <div
         class="work__panel"
+        [class.work__panel--multi]="group.projects.length > 1"
         role="tabpanel"
         [id]="'work-panel-' + group.id"
         [attr.aria-labelledby]="'work-tab-' + group.id"

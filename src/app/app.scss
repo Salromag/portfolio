@@ -3,10 +3,22 @@
   display: block;
 }
 
-/* The blossom layer sits behind everything inside the page. */
-main {
+.journey {
   position: relative;
   z-index: 1;
+}
+
+.journey__viewport {
+  position: relative;
+}
+
+.journey__track {
+  position: relative;
+  z-index: 1;
+}
+
+.story-rail {
+  display: none;
 }
 
 .scroll-progress {
@@ -18,4 +30,118 @@ main {
   transform-origin: 0 50%;
   transform: scaleX(0);
   will-change: transform;
+}
+
+/* ==========================================================================
+   Horizontal journey (enabled by App after checking reduced motion)
+   ========================================================================== */
+
+.journey.is-horizontal {
+  height: calc(var(--journey-viewport, 100svh) + var(--journey-distance, 0px));
+}
+
+.journey.is-horizontal .journey__viewport {
+  position: sticky;
+  top: 0;
+  height: var(--journey-viewport, 100svh);
+  overflow: hidden;
+  overflow: clip;
+  perspective: clamp(1200px, 140vw, 2000px);
+  perspective-origin: 50% 46%;
+  z-index: 1;
+}
+
+.journey.is-horizontal .journey__track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  height: 100%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.journey.is-horizontal .journey__panel {
+  position: relative;
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100%;
+  min-width: 0;
+  opacity: var(--scene-opacity, 1);
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  transform: translate3d(0, 0, var(--scene-tz, 0px)) rotateY(var(--scene-ry, 0deg))
+    scale(var(--scene-scale, 1));
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.journey.is-horizontal .journey__panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.journey.is-horizontal .journey__panel > section {
+  transform: translate3d(0, 0, calc(var(--scene-focus, 1) * 42px));
+}
+
+.journey.is-horizontal .journey__panel--ending app-contact {
+  transform: translate3d(0, 0, calc(var(--scene-focus, 1) * 42px));
+}
+
+.journey.is-horizontal .journey__panel--ending {
+  background: var(--paper-raised);
+}
+
+.journey.is-horizontal .story-rail {
+  position: fixed;
+  top: 50%;
+  right: clamp(0.55rem, 2vw, 1.6rem);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.95rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.story-rail__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+  opacity: 0.55;
+  transition:
+    opacity 0.5s var(--ease),
+    color 0.5s var(--ease);
+}
+
+.story-rail__mark {
+  display: block;
+  width: 1rem;
+  height: 1px;
+  background: currentColor;
+  transition:
+    width 0.6s var(--ease),
+    background-color 0.6s var(--ease);
+}
+
+.story-rail__item.is-active {
+  color: var(--shu);
+  opacity: 1;
+}
+
+.story-rail__item.is-active .story-rail__mark {
+  width: 2.6rem;
+  background: var(--shu);
+}
+
+@media (max-width: 900px) {
+  .journey.is-horizontal .story-rail {
+    display: none;
+  }
 }

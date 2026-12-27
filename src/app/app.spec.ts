@@ -19,6 +19,24 @@ describe('App', () => {
     expect(heading?.textContent).toContain('Salva Romero');
   });
 
+  it('lays out the five chapters inside the journey track', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    const panels = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('.journey__track > .journey__panel'),
+    );
+
+    expect(panels.length).toBe(5);
+    expect(panels.map((panel) => panel.querySelector('section')?.id || panel.id)).toEqual([
+      'inicio',
+      'sobre-mi',
+      'trabajos',
+      'herramientas',
+      'contacto',
+    ]);
+  });
+
   it('switches the whole page when the language changes', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

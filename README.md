@@ -15,7 +15,6 @@ Perfiles enlazados desde la página:
 - LinkedIn — [in/salva-romero-aguilar](https://www.linkedin.com/in/salva-romero-aguilar/)
 - npm — [~salromagu](https://www.npmjs.com/~salromagu)
 
-
 ---
 
 ## Arrancar
@@ -39,18 +38,18 @@ Requisitos: Node 20+ y npm.
 
 Todo el texto vive en **`src/app/core/content.ts`**. No hay cadenas sueltas por los componentes.
 
-| Qué                                | Dónde                                     |
-| ---------------------------------- | ----------------------------------------- |
-| Nombre, email, ubicación, redes    | `PROFILE`                                 |
-| Textos en español                  | `CONTENT.es`                              |
-| Textos en inglés                   | `CONTENT.en`                              |
-| Textos en valencià                 | `CONTENT.ca`                              |
-| Proyectos (grupos, título, año/`site`, tags, URL) | `CONTENT.<idioma>.work.groups` |
-| Secciones del menú                 | `CONTENT.<idioma>.nav`                    |
-| Habilidades                        | `CONTENT.<idioma>.skills.groups`          |
+| Qué                                               | Dónde                            |
+| ------------------------------------------------- | -------------------------------- |
+| Nombre, email, ubicación, redes                   | `PROFILE`                        |
+| Textos en español                                 | `CONTENT.es`                     |
+| Textos en inglés                                  | `CONTENT.en`                     |
+| Textos en valencià                                | `CONTENT.ca`                     |
+| Proyectos (grupos, título, año/`site`, tags, URL) | `CONTENT.<idioma>.work.groups`   |
+| Secciones del menú                                | `CONTENT.<idioma>.nav`           |
+| Habilidades                                       | `CONTENT.<idioma>.skills.groups` |
 
-Los dos idiomas comparten la misma interfaz `PortfolioContent`, así que TypeScript te avisa si
-añades un campo en uno y olvidas el otro.
+Los tres idiomas comparten la misma interfaz `PortfolioContent`, así que TypeScript te avisa si
+añades un campo en uno y olvidas los otros.
 
 > **Pendiente:** `PROFILE.email` es un marcador (`hola@salromagu.dev`). Cámbialo por tu dirección
 > real antes de publicar.
@@ -62,15 +61,15 @@ El trabajo vive en **una sola sección con pestañas**: `work.groups[0]` es **op
 
 **源 Open source**
 
-| Proyecto            | Qué es                                                       | Enlace                                          |
-| ------------------- | ------------------------------------------------------------ | ----------------------------------------------- |
-| `ngx-mat-form`      | Formularios dinámicos desde un esquema JSON, con Material    | [GitHub](https://github.com/Salromag/ngx-mat-form)      |
-| `ngx-alertifying`   | Alertas y notificaciones para Angular                        | [GitHub](https://github.com/Salromag/ngx-alertifying)   |
+| Proyecto          | Qué es                                                    | Enlace                                                |
+| ----------------- | --------------------------------------------------------- | ----------------------------------------------------- |
+| `ngx-mat-form`    | Formularios dinámicos desde un esquema JSON, con Material | [GitHub](https://github.com/Salromag/ngx-mat-form)    |
+| `ngx-alertifying` | Alertas y notificaciones para Angular                     | [GitHub](https://github.com/Salromag/ngx-alertifying) |
 
 **客 Clientes**
 
-| Proyecto          | Qué es                                                                       | Enlace                                        |
-| ----------------- | ---------------------------------------------------------------------------- | --------------------------------------------- |
+| Proyecto          | Qué es                                                                          | Enlace                                              |
+| ----------------- | ------------------------------------------------------------------------------- | --------------------------------------------------- |
 | Reformas Benlloch | Web corporativa para reformas integrales en Llíria (Valencia), hecha en Angular | [reformasbenlloch.es](https://reformasbenlloch.es/) |
 
 Para añadir otro cliente basta con copiar un objeto dentro de `groups[1].projects`. Los proyectos
@@ -96,6 +95,39 @@ La sección de trabajos es un `tablist` de verdad, no botones con `display: none
 
 Añadir un grupo en `work.groups` crea una pestaña nueva sin tocar el componente: el contador, la
 numeración y el estado activo se calculan solos.
+
+### Viaje horizontal en 3D
+
+La página es un recorrido de cinco escenas —inicio, sobre mí, trabajos, herramientas y contacto—
+que avanzan en horizontal. El scroll vertical del navegador sigue siendo el motor: el contenedor
+`.journey` reserva una altura equivalente al recorrido y su viewport queda pegado a la pantalla,
+de modo que rueda, teclado, gestos y barra de scroll siguen funcionando de forma nativa.
+
+- **Escenas**: cada `app-*` es un `.journey__panel` de `100vw` por `100svh`. El último panel
+  envuelve contacto y pie para cerrar el relato.
+- **Capa 3D**: `App` mide los paneles, calcula la distancia total y escribe en cada uno
+  `--scene-ry`, `--scene-tz`, `--scene-scale`, `--scene-opacity` y `--scene-focus`. La escena
+  activa queda plana y las vecinas giran, retroceden y se atenúan. El desplazamiento se interpola
+  en un `requestAnimationFrame` para que la cámara no dé tirones.
+- **Narrativa**: el rail lateral de capítulos resalta el número activo, la barra superior refleja
+  el avance y las secciones conservan sus kanjis y filetes de pincel. El enlace «Desliza» del hero
+  y las anclas de la cabecera llevan a la escena correspondiente; al pulsar una ancla se actualiza
+  el hash y `popstate` permite volver atrás.
+- **Gestos**: además de la rueda, un gesto horizontal del trackpad, `Shift` + rueda o un swipe
+  horizontal en táctil avanzan el mismo recorrido. El foco de teclado que entra en otra escena la
+  trae a pantalla.
+- **Trabajos**: la cabecera y las pestañas quedan fijas dentro de la escena; solo el panel de la
+  pestaña activa tiene scroll vertical. Así la lista admite cualquier número de proyectos sin
+  recortar ninguno y los tabs siguen siempre accesibles, también en móvil. El listado se organiza
+  en dos columnas y un último proyecto impar ocupa el ancho completo.
+- **Contenido largo**: si otra escena no cabe a lo alto (móvil, textos largos), su sección tiene
+  scroll vertical interno y el resto del recorrido sigue esperando. En escritorio y tabletas las
+  escenas caben sin scroll interno.
+- **Movimiento reducido**: con `prefers-reduced-motion: reduce` no se activa `is-horizontal` y la
+  página vuelve al flujo vertical clásico, sin sección fija ni transforms 3D.
+
+Los estilos compartidos de las escenas están en `src/styles/_journey.scss`; la mecánica de scroll,
+anclas, foco y gestos en `src/app/app.ts`, y la construcción 3D en `src/app/app.scss`.
 
 ### Idiomas
 
@@ -125,7 +157,7 @@ elección en `localStorage`.
 
 - La primera visita sigue `prefers-color-scheme` del sistema y **no** guarda nada, así que el
   tema sigue cambiando con el sistema hasta que el visitante elija uno.
-- Un script diminuto en `src/index.html` resuelve el tema *antes* del primer pintado, así que no
+- Un script diminuto en `src/index.html` resuelve el tema _antes_ del primer pintado, así que no
   hay destello del tema equivocado al cargar.
 - También actualiza `<meta name="theme-color">` y `color-scheme`, para que la barra del navegador
   y los controles nativos acompañen.
@@ -143,8 +175,9 @@ src/
 ├─ index.html                      fuentes, meta y favicon
 ├─ styles.scss                     tokens, reset, utilidades, grano, reveal
 ├─ styles/_brush.scss              el trazo de pincel reutilizable (mask)
+├─ styles/_journey.scss            escenas del viaje horizontal y ajustes por viewport
 └─ app/
-   ├─ app.ts / .html / .scss       composición de la página + barra de progreso
+   ├─ app.ts / .html / .scss       recorrido horizontal, escenas 3D, rail y barra de progreso
    ├─ core/
    │  ├─ content.ts                ← todo el contenido editable
    │  ├─ language.service.ts       estado de idioma (signals) + persistencia
@@ -152,7 +185,7 @@ src/
    │  └─ reveal.directive.ts       aparición al hacer scroll (IntersectionObserver)
    ├─ components/
    │  ├─ site-header/              navegación, toggle de idioma, menú móvil
-   │  ├─ ink-layer/                pinceladas de fondo con parallax
+   │  ├─ ink-layer/                pinceladas fijas de fondo con parallax de recorrido
    │  └─ site-footer/
    └─ sections/
       ├─ hero/                     nombre, enso 円相 y llamadas a la acción
@@ -172,17 +205,17 @@ tools/
 
 Tokens en `src/styles.scss` (`:root`):
 
-| Token              | Claro     | Oscuro    | Uso                                  |
-| ------------------ | --------- | --------- | ------------------------------------ |
-| `--paper`          | `#f3efe6` | `#131110` | fondo (washi / sumi)                 |
-| `--paper-raised`   | `#faf7f0` | `#1b1816` | bloques de contacto y pie             |
-| `--ink`            | `#191814` | `#f1ebdf` | texto principal                      |
-| `--shu`            | `#b23a2b` | `#d9614c` | acento bermellón (朱), el único      |
-| `--hair`           | 14 % tinta| 13 % tinta| filetes de 1 px                      |
-| `--veil`           | 82 % papel| 82 % papel| fondo translúcido de la cabecera     |
-| `--font-display`   | Yuji Boku | —      | titulares y kanji (pincel)           |
-| `--font-body`      | Zen Kaku Gothic New | — | texto                        |
-| `--font-mono`      | JetBrains Mono | — | etiquetas y números              |
+| Token            | Claro               | Oscuro     | Uso                              |
+| ---------------- | ------------------- | ---------- | -------------------------------- |
+| `--paper`        | `#f3efe6`           | `#131110`  | fondo (washi / sumi)             |
+| `--paper-raised` | `#faf7f0`           | `#1b1816`  | bloques de contacto y pie        |
+| `--ink`          | `#191814`           | `#f1ebdf`  | texto principal                  |
+| `--shu`          | `#b23a2b`           | `#d9614c`  | acento bermellón (朱), el único  |
+| `--hair`         | 14 % tinta          | 13 % tinta | filetes de 1 px                  |
+| `--veil`         | 82 % papel          | 82 % papel | fondo translúcido de la cabecera |
+| `--font-display` | Yuji Boku           | —          | titulares y kanji (pincel)       |
+| `--font-body`    | Zen Kaku Gothic New | —          | texto                            |
+| `--font-mono`    | JetBrains Mono      | —          | etiquetas y números              |
 
 Detalles de la estética:
 
@@ -228,7 +261,7 @@ La rugosidad del borde no está en el path, sino en un filtro SVG del componente
 ### La capa de tinta (筆)
 
 `InkLayer` (`src/app/components/ink-layer/`) pinta una serie de pinceladas sueltas repartidas por
-el alto del documento, casi todas entrando desde los márgenes.
+la pantalla, casi todas entrando desde los márgenes.
 
 Los trazos no son líneas: `tools/stroke-gen.mjs` recorre una línea central (una bézier cuadrática)
 y desplaza dos bordes a izquierda y derecha según un perfil de grosor. Así el trazo arranca
@@ -239,9 +272,9 @@ compartidas, que se reutilizan girando, reflejando y escalando.
 node tools/stroke-gen.mjs   # reescribe src/app/components/ink-layer/strokes.path.ts
 ```
 
-- Cada marca tiene su `--depth` (0,1–0,3). El componente escribe un único `--sy` con el scroll
-  (dentro de un `requestAnimationFrame`, con listener pasivo) y cada marca se desplaza
-  `scrollY × depth`. Así las lejanas se quedan atrás y las cercanas acompañan.
+- Cada marca tiene su `--depth` (0,1–0,3). El componente escribe un único `--journey-progress`
+  (0 → 1) dentro de un `requestAnimationFrame`, con listener pasivo, y cada marca se desplaza en
+  diagonal `progress × depth`. Así las lejanas se quedan atrás y las cercanas acompañan.
 - El parallax usa la propiedad `translate`, no `transform`: así no se pelea con la rotación, que
   sí usa `transform`.
 - Con `prefers-reduced-motion` no se registra ningún listener y la capa se queda quieta.
@@ -262,9 +295,10 @@ cada entrada elige forma, posición (en % del documento), tamaño, profundidad y
 - El tema respeta `prefers-color-scheme` y `color-scheme`, así que los controles nativos y el
   contraste acompañan al sistema.
 - Navegación por teclado con `:focus-visible` visible en todos los interactivos.
-- `prefers-reduced-motion`: desactiva giro, revelados y scroll suave.
+- `prefers-reduced-motion`: desactiva el viaje horizontal y las animaciones; el documento vuelve
+  al flujo vertical, sin sección fija ni transforms 3D.
 - Contraste de texto principal 13:1 sobre el papel.
-- Bundle inicial ≈ 193 kB (~53 kB comprimido); sin dependencias en runtime más allá de Angular.
+- Bundle inicial ≈ 225 kB (~61 kB comprimido); sin dependencias en runtime más allá de Angular.
 
 ---
 
@@ -293,10 +327,10 @@ git push -u origin main
 Después, en el repo: **Settings → Pages → Source: GitHub Actions**. El primer despliegue arranca
 solo y tarda un par de minutos. Queda en `https://salromag.github.io/portfolio/`.
 
-| Caso                          | Base href | URL resultante                        |
-| ----------------------------- | --------- | ------------------------------------- |
-| Repo normal (`portfolio`)     | `/portfolio/` | `https://salromag.github.io/portfolio/` |
-| User site (`salromag.github.io`) | `/`    | `https://salromag.github.io/`         |
+| Caso                             | Base href     | URL resultante                          |
+| -------------------------------- | ------------- | --------------------------------------- |
+| Repo normal (`portfolio`)        | `/portfolio/` | `https://salromag.github.io/portfolio/` |
+| User site (`salromag.github.io`) | `/`           | `https://salromag.github.io/`           |
 
 Detalles que ya están resueltos:
 

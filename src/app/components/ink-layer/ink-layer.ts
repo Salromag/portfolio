@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { BRUSH_STROKES, BrushStroke } from './strokes.path';
 
 interface Mark {
@@ -84,6 +91,8 @@ export class InkLayer implements OnInit, OnDestroy {
   };
 
   private update(): void {
-    this.host.nativeElement.style.setProperty('--sy', String(window.scrollY));
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    this.host.nativeElement.style.setProperty('--journey-progress', String(progress));
   }
 }

@@ -1,5 +1,5 @@
 :host {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 0;
   display: block;
@@ -22,7 +22,8 @@
   height: var(--h);
 
   /* `translate` (not `transform`) so the parallax keeps the rotation separate. */
-  translate: 0 calc(var(--sy, 0) * var(--depth) * 1px);
+  translate: calc(var(--journey-progress, 0) * var(--depth) * -100vw)
+    calc(var(--journey-progress, 0) * var(--depth) * -18vh);
   will-change: translate;
 }
 
