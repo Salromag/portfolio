@@ -16,6 +16,16 @@ export interface NavItem {
   kanji: string;
 }
 
+export interface ProjectPreview {
+  /** Optimised screenshot used as the fallback `src`. */
+  src: string;
+  /** Responsive candidates with their intrinsic widths. */
+  srcset: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
 export interface Project {
   index: string;
   kanji: string;
@@ -24,6 +34,8 @@ export interface Project {
   year?: string;
   /** Domain shown instead of the year, e.g. `reformasbenlloch.es`. */
   site?: string;
+  /** Optional screenshot shown inside the card. */
+  preview?: ProjectPreview;
   role: string;
   summary: string;
   tags: string[];
@@ -131,6 +143,13 @@ export const PROFILE = {
   ],
 };
 
+const BENLLOCH_PREVIEW: Omit<ProjectPreview, 'alt'> = {
+  src: '/reformasbenlloch.es-preview-1600.jpg',
+  srcset: '/reformasbenlloch.es-preview-800.jpg 800w, /reformasbenlloch.es-preview-1600.jpg 1600w',
+  width: 1600,
+  height: 835,
+};
+
 export const CONTENT: Record<Lang, PortfolioContent> = {
   es: {
     meta: {
@@ -195,7 +214,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
           id: 'open-source',
           kanji: '源',
           label: 'Open source',
-          note: 'Librerías y herramientas con el código abierto: dos paquetes en npm y dos utilidades de navegador con demo en GitHub Pages.',
+          note: 'Dos librerías Angular publicadas en npm, con su código abierto y mantenidas con versionado semántico.',
           projects: [
             {
               index: '01',
@@ -232,6 +251,10 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
               kanji: '家',
               name: 'Reformas Benlloch',
               site: 'reformasbenlloch.es',
+              preview: {
+                ...BENLLOCH_PREVIEW,
+                alt: 'Vista de la portada de la web de Reformas Benlloch',
+              },
               role: 'Web corporativa · Reformas integrales',
               summary:
                 'Web para una empresa de reformas integrales en Llíria (Valencia): servicios de cocina y baño, trabajos realizados y una forma directa de pedir presupuesto. Tono cercano y lectura cómoda en el móvil.',
@@ -351,7 +374,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
           id: 'open-source',
           kanji: '源',
           label: 'Open source',
-          note: 'Libraries and tools with the source open: two packages on npm and two browser utilities with a live demo on GitHub Pages.',
+          note: 'Two Angular libraries published on npm, open source and maintained with semantic versioning.',
           projects: [
             {
               index: '01',
@@ -388,6 +411,10 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
               kanji: '家',
               name: 'Reformas Benlloch',
               site: 'reformasbenlloch.es',
+              preview: {
+                ...BENLLOCH_PREVIEW,
+                alt: 'Screenshot of the Reformas Benlloch website home page',
+              },
               role: 'Corporate site · Full home renovations',
               summary:
                 'Website for a full-renovation company in Llíria, Valencia: kitchen and bathroom services, finished work and a direct way to request a quote. Warm tone and comfortable reading on mobile.',
@@ -508,7 +535,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
           id: 'open-source',
           kanji: '源',
           label: 'Open source',
-          note: 'Llibreries i ferramentes amb el codi obert: dos paquets en npm i dos utilitats de navegador amb demo en GitHub Pages.',
+          note: 'Dues llibreries Angular publicades en npm, amb el codi obert i mantingudes amb versionat semàntic.',
           projects: [
             {
               index: '01',
@@ -532,28 +559,6 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
               tags: ['Angular', 'TypeScript', 'Material', 'npm'],
               href: 'https://github.com/Salromag/ngx-alertifying',
             },
-            {
-              index: '03',
-              kanji: '察',
-              name: 'hover-inspector',
-              year: '2025',
-              role: 'Ferramenta de navegador · Open source',
-              summary:
-                'Overlay que s’injecta en qualsevol pàgina per a inspeccionar amb detall l’element davall el cursor i copiar-ne els estils al porta-retalls, sense obrir les DevTools.',
-              tags: ['JavaScript', 'DOM', 'CSS', 'DevTools'],
-              href: 'https://github.com/Salromag/hover-inspector',
-            },
-            {
-              index: '04',
-              kanji: '色',
-              name: 'palette-inspector',
-              year: '2025',
-              role: 'Ferramenta de navegador · Open source',
-              summary:
-                'Extrau la paleta de colors de la pàgina que estàs veient: agrupa els colors realment usats i els deixa llestos per a copiar-los en el teu disseny o en les teues variables CSS.',
-              tags: ['JavaScript', 'CSS', 'Color', 'GitHub Pages'],
-              href: 'https://github.com/Salromag/palette-inspector',
-            },
           ],
         },
         {
@@ -567,6 +572,10 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
               kanji: '家',
               name: 'Reformas Benlloch',
               site: 'reformasbenlloch.es',
+              preview: {
+                ...BENLLOCH_PREVIEW,
+                alt: 'Vista de la portada de la web de Reformas Benlloch',
+              },
               role: 'Web corporativa · Reformes integrals',
               summary:
                 'Web per a una empresa de reformes integrals a Llíria (València): servicis de cuina i bany, treballs realitzats i una manera directa de demanar pressupost. To proper i lectura còmoda al mòbil.',

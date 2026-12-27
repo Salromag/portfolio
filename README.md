@@ -66,8 +66,6 @@ El trabajo vive en **una sola sección con pestañas**: `work.groups[0]` es **op
 | ------------------- | ------------------------------------------------------------ | ----------------------------------------------- |
 | `ngx-mat-form`      | Formularios dinámicos desde un esquema JSON, con Material    | [GitHub](https://github.com/Salromag/ngx-mat-form)      |
 | `ngx-alertifying`   | Alertas y notificaciones para Angular                        | [GitHub](https://github.com/Salromag/ngx-alertifying)   |
-| `hover-inspector`   | Overlay para inspeccionar elementos y copiar sus estilos     | [GitHub](https://github.com/Salromag/hover-inspector)   |
-| `palette-inspector` | Extrae la paleta de colores de la página que estás viendo    | [GitHub](https://github.com/Salromag/palette-inspector) |
 
 **客 Clientes**
 
@@ -78,6 +76,14 @@ El trabajo vive en **una sola sección con pestañas**: `work.groups[0]` es **op
 Para añadir otro cliente basta con copiar un objeto dentro de `groups[1].projects`. Los proyectos
 de cliente no llevan `year`: usan `site` (`reformasbenlloch.es`) y esa es la etiqueta que aparece a
 la derecha de la fila.
+
+Un proyecto puede llevar además un `preview` con la captura que se muestra en la tarjeta:
+`src`, `srcset`, `width`, `height` y `alt`. La captura se enmarca como una ventana de navegador,
+ocupa la columna derecha en escritorio con la misma altura que el contenido de la tarjeta y pasa
+debajo del texto, manteniendo su proporción, en pantallas estrechas. En sustitución del dominio y
+la flecha laterales, el dominio aparece en la barra del marco. En Reformas Benlloch se usan dos
+variantes optimizadas de la captura original
+(`public/reformasbenlloch.es-preview-800.jpg` y `public/reformasbenlloch.es-preview-1600.jpg`).
 
 ### Pestañas
 
