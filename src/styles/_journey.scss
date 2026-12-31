@@ -171,6 +171,25 @@ html.is-horizontal .skills__head {
   margin-bottom: clamp(1rem, 2.8vh, 2rem);
 }
 
+@media (max-height: 780px) and (min-width: 901px) {
+  html.is-horizontal .skills__head {
+    margin-bottom: clamp(0.75rem, 1.8vh, 1.25rem);
+  }
+
+  html.is-horizontal .skill {
+    padding-block: clamp(0.9rem, 2.1vh, 1.6rem);
+  }
+
+  html.is-horizontal .skill__title {
+    font-size: clamp(1.3rem, 1.8vw, 1.65rem);
+  }
+
+  html.is-horizontal .skill__list {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+  }
+}
+
 /* --- contact + footer as the closing scene ------------------------- */
 
 html.is-horizontal .journey__panel--ending {
@@ -213,4 +232,33 @@ html.is-horizontal .journey__panel--ending .contact__pattern {
 
 html.is-horizontal .journey__panel--ending .foot__inner {
   padding-block: 1.25rem;
+}
+
+/* On phones the chapter rail becomes a floating dock at the bottom. */
+@media (max-width: 900px) {
+  html.is-horizontal .journey__panel > section {
+    padding-bottom: 5rem;
+  }
+
+  html.is-horizontal .journey__panel > section.hero {
+    padding-bottom: 5rem;
+  }
+
+  html.is-horizontal .journey__panel > section.work {
+    padding-bottom: 0.5rem;
+  }
+
+  html.is-horizontal .work__panel:not([hidden]) {
+    padding-bottom: 4.75rem;
+  }
+
+  html.is-horizontal .journey__panel--ending {
+    padding-top: 4.75rem;
+    padding-bottom: 5rem;
+  }
+
+  html.is-horizontal .journey__panel--ending .contact__pattern {
+    height: 36px;
+    margin-top: 0.75rem;
+  }
 }

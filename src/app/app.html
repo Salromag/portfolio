@@ -16,6 +16,24 @@
 <app-site-header />
 
 <div class="journey" #journey>
+  <nav class="story-rail" [attr.aria-label]="i18n.content().ui.chapters">
+    @for (chapter of chapters(); track chapter.href; let i = $index) {
+      <button
+        type="button"
+        class="story-rail__item"
+        [class.is-active]="i === activeChapter()"
+        [attr.aria-current]="i === activeChapter() ? 'step' : null"
+        [attr.aria-label]="(i + 1).toString().padStart(2, '0') + ' — ' + chapter.label"
+        [attr.title]="chapter.label"
+        (click)="goToChapter(i)"
+      >
+        <span class="story-rail__num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+        <span class="story-rail__mark" aria-hidden="true"></span>
+        <span class="story-rail__label">{{ chapter.label }}</span>
+      </button>
+    }
+  </nav>
+
   <div class="journey__viewport" #viewport>
     <main id="main" class="journey__track" #track>
       <app-hero class="journey__panel" />
@@ -27,14 +45,5 @@
         <app-site-footer />
       </div>
     </main>
-  </div>
-
-  <div class="story-rail" aria-hidden="true">
-    @for (chapter of chapters(); track chapter.href; let i = $index) {
-      <span class="story-rail__item" [class.is-active]="i === activeChapter()">
-        <span class="story-rail__num">{{ (i + 1).toString().padStart(2, '0') }}</span>
-        <span class="story-rail__mark"></span>
-      </span>
-    }
   </div>
 </div>

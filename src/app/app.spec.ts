@@ -46,6 +46,29 @@ describe('App', () => {
     expect(thread?.querySelector('.ink-thread__marker')).toBeTruthy();
   });
 
+  it('renders the chapter rail as accessible navigation buttons', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    const rail = (fixture.nativeElement as HTMLElement).querySelector('.story-rail');
+    const buttons = Array.from(rail?.querySelectorAll('button') ?? []);
+
+    expect(rail?.tagName.toLowerCase()).toBe('nav');
+    expect(buttons.length).toBe(5);
+    expect(buttons[0].getAttribute('aria-current')).toBe('step');
+    expect(buttons[0].getAttribute('aria-label')).toContain('01');
+  });
+
+  it('presents AI for business as part of the skills', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    TestBed.inject(LanguageService).set('es');
+    await fixture.whenStable();
+
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('IA en negocios');
+  });
+
   it('switches the whole page when the language changes', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

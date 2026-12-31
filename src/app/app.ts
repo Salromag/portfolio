@@ -90,6 +90,7 @@ export class App implements AfterViewInit {
       window.addEventListener('touchcancel', this.onTouchEnd, { passive: true });
       window.addEventListener('focusin', this.onFocusIn);
       window.addEventListener('popstate', this.onPopState);
+      window.addEventListener('keydown', this.onKeydown);
       this.motionQuery?.addEventListener('change', this.onMotionChange);
     });
 
@@ -139,6 +140,24 @@ export class App implements AfterViewInit {
     this.scrollToIndex(index, true);
     if (window.location.hash !== href) {
       window.history.pushState(null, '', href);
+    }
+  }
+
+  /** Jump to a chapter from the rail, a shortcut or a fallback vertical layout. */
+  protected goToChapter(index: number): void {
+    const chapter = this.chapters()[index];
+    if (!chapter) {
+      return;
+    }
+
+    if (!this.horizontal) {
+      document.querySelector<HTMLElement>(chapter.href)?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    this.scrollToIndex(index, true);
+    if (window.location.hash !== chapter.href) {
+      window.history.pushState(null, '', chapter.href);
     }
   }
 
@@ -262,7 +281,7 @@ export class App implements AfterViewInit {
     });
 
     this.progress.set(this.current);
-    this.activeChapter.set(Math.round(focus));
+    this.activeChapter.set(Math.round(this.target * last));
   }
 
   private resetScenery(): void {
@@ -358,6 +377,52 @@ export class App implements AfterViewInit {
     } else {
       this.scrollToIndex(0, true);
     }
+  };
+
+  /** ← / →, PageUp / PageDown and Home / End move between chapters from the keyboard. */
+  private readonly onKeydown = (event: KeyboardEvent): void => {
+    if (!this.horizontal || event.defaultPrevented) {
+      return;
+    }
+    if (event.altKey || event.ctrlKey || event.metaKey) {
+      return;
+    }
+
+    const origin = event.target;
+    if (
+      origin instanceof Element &&
+      origin.closest('[role="tablist"], input, textarea, select, [contenteditable="true"]')
+    ) {
+      return;
+    }
+
+    const last = this.chapters().length - 1;
+    const active = this.activeChapter();
+    let next: number | null = null;
+
+    switch (event.key) {
+      case 'ArrowRight':
+      case 'PageDown':
+        next = Math.min(last, active + 1);
+        break;
+      case 'ArrowLeft':
+      case 'PageUp':
+        next = Math.max(0, active - 1);
+        break;
+      case 'Home':
+        next = 0;
+        break;
+      case 'End':
+        next = last;
+        break;
+    }
+
+    if (next === null) {
+      return;
+    }
+
+    event.preventDefault();
+    this.goToChapter(next);
   };
 
   /** Keyboard focus moving into another chapter brings that chapter into view. */
@@ -462,6 +527,7 @@ export class App implements AfterViewInit {
     window.removeEventListener('touchcancel', this.onTouchEnd);
     window.removeEventListener('focusin', this.onFocusIn);
     window.removeEventListener('popstate', this.onPopState);
+    window.removeEventListener('keydown', this.onKeydown);
     this.motionQuery?.removeEventListener('change', this.onMotionChange);
     document.documentElement.classList.remove('is-horizontal');
     this.journeyRef()?.nativeElement.classList.remove('is-horizontal');

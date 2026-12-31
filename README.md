@@ -1,8 +1,9 @@
 # 間 · Portfolio
 
 Portfolio personal trilingüe (ES / EN / VAL) de **Salva Romero**, desarrollador frontend con diez años de
-experiencia en Angular, formularios dinámicos y librerías open source. Estética japonesa de tinta y
-pincel: papel washi, sumi, un único acento bermellón y un enso dibujado a trazo.
+experiencia en Angular, formularios dinámicos, librerías open source e implantación de IA en
+negocios. Estética japonesa de tinta y pincel: papel washi, sumi, un único acento bermellón y un
+enso dibujado a trazo.
 
 Construido con **Angular 22**, componentes standalone y signals. Sin librerías de UI, sin
 frameworks de CSS: solo SCSS con design tokens.
@@ -115,6 +116,9 @@ de modo que rueda, teclado, gestos y barra de scroll siguen funcionando de forma
   sus kanjis y filetes de pincel. El enlace «Desliza» del hero y las anclas de la cabecera llevan
   a la escena correspondiente; al pulsar una ancla se actualiza el hash y `popstate` permite
   volver atrás.
+- **Navegación entre capítulos**: cada entrada del rail es un botón que salta a su escena. En
+  móvil el rail se convierte en un dock inferior; con teclado, `←` / `→`, `PageUp` / `PageDown` y
+  `Home` / `End` también recorren los capítulos sin interferir con las pestañas de Trabajos.
 - **Gestos**: además de la rueda, un gesto horizontal del trackpad, `Shift` + rueda o un swipe
   horizontal en táctil avanzan el mismo recorrido. El foco de teclado que entra en otra escena la
   trae a pantalla.
@@ -194,7 +198,7 @@ src/
       │  └─ enso.path.ts           trazo generado (no editar a mano)
       ├─ about/                    biografía + datos rápidos
       ├─ work/                     pestañas + lista editorial de proyectos
-      ├─ skills/                   cuatro grupos de herramientas
+      ├─ skills/                   cinco grupos de herramientas e IA
       └─ contact/                  email, redes y banda seigaiha 青海波
 tools/
 ├─ enso-gen.mjs                    genera el trazo del enso
@@ -222,8 +226,8 @@ Tokens en `src/styles.scss` (`:root`):
 Detalles de la estética:
 
 - **円相 (enso)** en el hero: trazo de pincel con grosor variable, generado por
-  `tools/enso-gen.mjs`, con un giro lento de 90 s sobre una capa compuesta y un halo que respira
-  suavemente.
+  `tools/enso-gen.mjs`, que avanza en ocho pasos de 45° (32 s) sobre una capa compuesta, con un
+  halo que respira suavemente.
 - **筆 (pinceladas)**: trazos sueltos al fondo, con grosor variable y opacidad muy baja, cada uno
   a su profundidad de parallax (ver abajo).
 - **Pinceladas**: el filete de cada sección, el subrayado de los enlaces y el indicador de las
@@ -298,10 +302,12 @@ cada entrada elige forma, posición (en % del documento), tamaño, profundidad y
 - El tema respeta `prefers-color-scheme` y `color-scheme`, así que los controles nativos y el
   contraste acompañan al sistema.
 - Navegación por teclado con `:focus-visible` visible en todos los interactivos.
+- El rail de capítulos es un `<nav>` con botones etiquetados, `aria-current="step"` en la escena
+  activa y foco visible.
 - `prefers-reduced-motion`: desactiva el viaje horizontal y las animaciones; el documento vuelve
   al flujo vertical, sin sección fija ni transforms 3D.
 - Contraste de texto principal 13:1 sobre el papel.
-- Bundle inicial ≈ 226 kB (~61 kB comprimido); sin dependencias en runtime más allá de Angular.
+- Bundle inicial ≈ 231 kB (~62 kB comprimido); sin dependencias en runtime más allá de Angular.
 
 ---
 

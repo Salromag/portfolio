@@ -136,23 +136,31 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.95rem;
+  gap: 0.35rem;
   transform: translateY(-50%);
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .story-rail__item {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
+  padding: 0.35rem 0;
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.58rem;
   letter-spacing: 0.12em;
   color: var(--ink-3);
-  opacity: 0.55;
+  opacity: 0.62;
+  cursor: pointer;
   transition:
     opacity 0.5s var(--ease),
     color 0.5s var(--ease);
+}
+
+.story-rail__item:hover,
+.story-rail__item:focus-visible {
+  color: var(--ink);
+  opacity: 1;
 }
 
 .story-rail__mark {
@@ -165,6 +173,21 @@
     background-color 0.6s var(--ease);
 }
 
+.story-rail__label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  transition:
+    max-width 0.5s var(--ease),
+    opacity 0.35s var(--ease);
+}
+
+.story-rail__item:is(.is-active, :hover, :focus-visible) .story-rail__label {
+  max-width: 8rem;
+  opacity: 1;
+}
+
 .story-rail__item.is-active {
   color: var(--shu);
   opacity: 1;
@@ -175,8 +198,46 @@
   background: var(--shu);
 }
 
+/* The rail sits in the right margin; on narrower desktops the numbers suffice. */
+@media (max-width: 1499px) {
+  .story-rail__label {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
   .journey.is-horizontal .story-rail {
+    top: auto;
+    right: auto;
+    bottom: max(0.8rem, env(safe-area-inset-bottom));
+    left: 50%;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.3rem;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: var(--veil);
+    box-shadow: 0 12px 30px -20px rgba(25, 24, 20, 0.55);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
+    backdrop-filter: blur(14px) saturate(115%);
+    transform: translateX(-50%);
+  }
+
+  .story-rail__item {
+    gap: 0;
+    padding: 0.45rem 0.62rem;
+    border-radius: 999px;
+    opacity: 0.65;
+  }
+
+  .story-rail__mark {
     display: none;
+  }
+
+  .story-rail__item.is-active {
+    background: var(--shu);
+    color: var(--paper-raised);
+    opacity: 1;
   }
 }
