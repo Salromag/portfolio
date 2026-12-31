@@ -121,7 +121,6 @@
   border-radius: 50%;
   background: radial-gradient(circle at 50% 45%, var(--shu-wash), transparent 62%);
   opacity: 0.7;
-  animation: enso-breathe 7s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
@@ -131,10 +130,8 @@
   inset: 0;
   display: block;
   transform-origin: 50% 50%;
-  animation:
-    enso-spin 48s linear infinite,
-    enso-circle-breathe 7s ease-in-out infinite;
-  will-change: transform, scale;
+  animation: enso-spin 48s linear infinite;
+  will-change: transform;
 }
 
 .enso__ring {
@@ -145,6 +142,16 @@
   /* 朱 — the ring carries the accent; the kanji stays in ink. */
   color: var(--shu);
   backface-visibility: hidden;
+  transform-origin: 50% 50%;
+}
+
+.enso:hover .enso__ring {
+  animation: enso-circle-breathe 3.4s ease-in-out infinite;
+  will-change: scale;
+}
+
+.enso:hover::before {
+  animation: enso-breathe 3.4s ease-in-out infinite;
 }
 
 .enso__kanji {
@@ -164,26 +171,26 @@
   }
 }
 
-/* The circle itself expands and contracts slowly, in step with the halo. */
+/* On hover the ring contracts noticeably and the halo breathes with it. */
 @keyframes enso-circle-breathe {
   0%,
   100% {
     scale: 1;
   }
   50% {
-    scale: 1.035;
+    scale: 0.9;
   }
 }
 
 @keyframes enso-breathe {
   0%,
   100% {
-    opacity: 0.55;
-    transform: scale(0.96);
+    opacity: 0.6;
+    transform: scale(1);
   }
   50% {
-    opacity: 0.9;
-    transform: scale(1.06);
+    opacity: 1;
+    transform: scale(0.86);
   }
 }
 
