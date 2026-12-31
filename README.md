@@ -226,8 +226,8 @@ Tokens en `src/styles.scss` (`:root`):
 Detalles de la estética:
 
 - **円相 (enso)** en el hero: trazo de pincel con grosor variable, generado por
-  `tools/enso-gen.mjs`, que avanza en ocho pasos de 45° (32 s) sobre una capa compuesta, con un
-  halo que respira suavemente.
+  `tools/enso-gen.mjs`, que gira de forma continua (48 s) sobre una capa compuesta y respira en
+  bucle (7 s) junto a su halo.
 - **筆 (pinceladas)**: trazos sueltos al fondo, con grosor variable y opacidad muy baja, cada uno
   a su profundidad de parallax (ver abajo).
 - **Pinceladas**: el filete de cada sección, el subrayado de los enlaces y el indicador de las
