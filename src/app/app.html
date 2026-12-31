@@ -1,10 +1,15 @@
 <a class="skip-link" href="#main">{{ i18n.content().ui.skipToContent }}</a>
 
 <div
-  class="scroll-progress"
+  class="ink-thread"
   aria-hidden="true"
-  [style.transform]="'scaleX(' + progress() + ')'"
-></div>
+  [style.--thread-progress]="progress()"
+  [style.--thread-morph]="threadMorph()"
+  [style.--thread-spin]="threadSpin()"
+>
+  <span class="ink-thread__line"></span>
+  <span class="ink-thread__marker"></span>
+</div>
 
 <app-ink-layer />
 

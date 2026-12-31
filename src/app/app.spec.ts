@@ -37,6 +37,15 @@ describe('App', () => {
     ]);
   });
 
+  it('renders the morphing progress thread', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    const thread = (fixture.nativeElement as HTMLElement).querySelector('.ink-thread');
+    expect(thread?.querySelector('.ink-thread__line')).toBeTruthy();
+    expect(thread?.querySelector('.ink-thread__marker')).toBeTruthy();
+  });
+
   it('switches the whole page when the language changes', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

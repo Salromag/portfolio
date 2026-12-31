@@ -39,6 +39,21 @@ export class App implements AfterViewInit {
 
   protected readonly chapters = computed(() => this.i18n.content().nav);
 
+  /**
+   * The red thread rests as a line at each chapter and coils into a small enso
+   * while travelling to the next one.
+   */
+  protected readonly threadMorph = computed(() => {
+    const last = Math.max(1, this.chapters().length - 1);
+    const focus = this.progress() * last;
+    const distanceToChapter = Math.abs(focus - Math.round(focus));
+    const t = clamp((distanceToChapter - 0.02) / 0.32, 0, 1);
+    return t * t * (3 - 2 * t);
+  });
+
+  /** Two slow turns of the small enso along the whole journey. */
+  protected readonly threadSpin = computed(() => this.progress() * 720);
+
   private readonly journeyRef = viewChild<ElementRef<HTMLElement>>('journey');
   private readonly viewportRef = viewChild<ElementRef<HTMLElement>>('viewport');
   private readonly trackRef = viewChild<ElementRef<HTMLElement>>('track');

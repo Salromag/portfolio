@@ -109,10 +109,12 @@ de modo que rueda, teclado, gestos y barra de scroll siguen funcionando de forma
   `--scene-ry`, `--scene-tz`, `--scene-scale`, `--scene-opacity` y `--scene-focus`. La escena
   activa queda plana y las vecinas giran, retroceden y se atenúan. El desplazamiento se interpola
   en un `requestAnimationFrame` para que la cámara no dé tirones.
-- **Narrativa**: el rail lateral de capítulos resalta el número activo, la barra superior refleja
-  el avance y las secciones conservan sus kanjis y filetes de pincel. El enlace «Desliza» del hero
-  y las anclas de la cabecera llevan a la escena correspondiente; al pulsar una ancla se actualiza
-  el hash y `popstate` permite volver atrás.
+- **Narrativa**: el rail lateral de capítulos resalta el número activo. En la cabecera, el hilo
+  bermellón avanza con el recorrido y, al cambiar de escena, se enrosca en un pequeño enso que
+  viaja hasta el siguiente capítulo antes de volver a reposar como línea. Las secciones conservan
+  sus kanjis y filetes de pincel. El enlace «Desliza» del hero y las anclas de la cabecera llevan
+  a la escena correspondiente; al pulsar una ancla se actualiza el hash y `popstate` permite
+  volver atrás.
 - **Gestos**: además de la rueda, un gesto horizontal del trackpad, `Shift` + rueda o un swipe
   horizontal en táctil avanzan el mismo recorrido. El foco de teclado que entra en otra escena la
   trae a pantalla.
@@ -177,7 +179,7 @@ src/
 ├─ styles/_brush.scss              el trazo de pincel reutilizable (mask)
 ├─ styles/_journey.scss            escenas del viaje horizontal y ajustes por viewport
 └─ app/
-   ├─ app.ts / .html / .scss       recorrido horizontal, escenas 3D, rail y barra de progreso
+   ├─ app.ts / .html / .scss       recorrido horizontal, escenas 3D, rail e hilo de progreso
    ├─ core/
    │  ├─ content.ts                ← todo el contenido editable
    │  ├─ language.service.ts       estado de idioma (signals) + persistencia
@@ -220,7 +222,8 @@ Tokens en `src/styles.scss` (`:root`):
 Detalles de la estética:
 
 - **円相 (enso)** en el hero: trazo de pincel con grosor variable, generado por
-  `tools/enso-gen.mjs`, con un giro lentísimo de 150 s.
+  `tools/enso-gen.mjs`, con un giro lento de 90 s sobre una capa compuesta y un halo que respira
+  suavemente.
 - **筆 (pinceladas)**: trazos sueltos al fondo, con grosor variable y opacidad muy baja, cada uno
   a su profundidad de parallax (ver abajo).
 - **Pinceladas**: el filete de cada sección, el subrayado de los enlaces y el indicador de las
@@ -298,7 +301,7 @@ cada entrada elige forma, posición (en % del documento), tamaño, profundidad y
 - `prefers-reduced-motion`: desactiva el viaje horizontal y las animaciones; el documento vuelve
   al flujo vertical, sin sección fija ni transforms 3D.
 - Contraste de texto principal 13:1 sobre el papel.
-- Bundle inicial ≈ 225 kB (~61 kB comprimido); sin dependencias en runtime más allá de Angular.
+- Bundle inicial ≈ 226 kB (~61 kB comprimido); sin dependencias en runtime más allá de Angular.
 
 ---
 

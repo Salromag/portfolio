@@ -121,6 +121,18 @@
   border-radius: 50%;
   background: radial-gradient(circle at 50% 45%, var(--shu-wash), transparent 62%);
   opacity: 0.7;
+  animation: enso-breathe 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* A composited wrapper spins the already-filtered SVG; its path never re-renders. */
+.enso__spin {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 50%;
+  animation: enso-spin 90s linear infinite;
+  will-change: transform;
 }
 
 .enso__ring {
@@ -130,7 +142,7 @@
   height: 100%;
   /* 朱 — the ring carries the accent; the kanji stays in ink. */
   color: var(--shu);
-  animation: enso-spin 150s linear infinite;
+  backface-visibility: hidden;
 }
 
 .enso__kanji {
@@ -142,8 +154,23 @@
 }
 
 @keyframes enso-spin {
+  from {
+    transform: rotate(0deg) translateZ(0);
+  }
   to {
-    transform: rotate(360deg);
+    transform: rotate(360deg) translateZ(0);
+  }
+}
+
+@keyframes enso-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
   }
 }
 
