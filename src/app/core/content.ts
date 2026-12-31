@@ -194,7 +194,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       title: 'Menos ruido, más intención.',
       paragraphs: [
         'Soy Salva Romero, desarrollador frontend con diez años de experiencia. Empecé haciendo webs a mano, sin librerías, y sigo con la misma idea: que el contenido se lea claro y sin ruido.',
-        'Hoy trabajo sobre todo con Angular, diseño de arquitectura web microfrontends y aplicaciones monolíticas, sistemas de diseño y accesibilidad. También implanto IA en negocios: automatizo procesos, integro asistentes y construyo herramientas que ahorran tiempo real. Y hago consultoría y asesoramiento en seguridad de páginas web. Me gusta estar al día, aunque con criterio. Y cuando diseño y código comparten mesa, es cuando mejor trabajo.',
+        'Me especializo en construir páginas web desde cero, atendiendo a las necesidades del cliente, así como en su diseño, desde una idea hasta que todo está desplegado en su dominio. También implanto IA en negocios: automatizo procesos, integro asistentes y construyo herramientas que ahorran tiempo real. Y hago consultoría y asesoramiento en seguridad de páginas web. Me gusta estar al día, aunque con criterio. Y cuando diseño y código comparten mesa, es cuando mejor trabajo.',
         'Y fuera del código, me pierden las motos y el diseño japonés.',
       ],
       factsLabel: 'Datos rápidos',
@@ -382,7 +382,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       title: 'Less noise, more intent.',
       paragraphs: [
         'I’m Salva Romero, a frontend developer with ten years of experience. I started out building websites by hand, without libraries, and I still hold on to the same idea: content should read clearly and without noise.',
-        'Today I mainly work with Angular, web architecture design for microfrontends and monolithic applications, design systems, and accessibility. I also implement AI for businesses: I automate processes, integrate assistants and build tools that save real time. I also provide consulting and advice on website security. I like staying up to date, but with judgement. And when design and code share the same table, that’s when I do my best work.',
+        'I specialize in building websites from scratch, tailored to the client’s needs, as well as in their design — from an idea until everything is deployed on their own domain. I also implement AI for businesses: I automate processes, integrate assistants and build tools that save real time. I also provide consulting and advice on website security. I like staying up to date, but with judgement. And when design and code share the same table, that’s when I do my best work.',
         'And outside of code, motorcycles and Japanese design are my weakness.',
       ],
       factsLabel: 'Quick facts',
@@ -560,7 +560,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       title: 'Menys soroll, més intenció.',
       paragraphs: [
         'Sóc Salva Romero, desenvolupador frontend amb deu anys d’experiència. Vaig començar maquetant llocs a mà i he acabat construint aplicacions Angular, sistemes de disseny i llibreries que altres equips instal·len des de npm.',
-        'M’especialitze en Angular i en disseny de components: APIs que no necessiten manual, formularis que es generen a partir d’un esquema i paquets que es publiquen amb versionat semàntic. També implante IA en negocis: automatitze processos, integre assistents i construïsc ferramentes que estalvien temps real. I faig consultoria i assessorament en seguretat de pàgines web.',
+        'M’especialitze a construir pàgines web des de zero, atenent les necessitats del client, així com en el seu disseny, des d’una idea fins que tot està desplegat en el seu domini. També implante IA en negocis: automatitze processos, integre assistents i construïsc ferramentes que estalvien temps real. I faig consultoria i assessorament en seguretat de pàgines web.',
         'Treballe bé on disseny i codi comparteixen taula: revise, documente i deixe el projecte millor de com el vaig trobar.',
       ],
       factsLabel: 'Dades ràpides',

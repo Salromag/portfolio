@@ -68,6 +68,7 @@ describe('App', () => {
 
     const content = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(content).toContain('IA en negocios');
+    expect(content).toContain('construir páginas web desde cero');
     expect(content).toContain('Mejora de procesos');
     expect(content).toContain('Digitalización de empresas');
     expect(content).toContain('Diseño de marca');
@@ -101,6 +102,9 @@ describe('App', () => {
     expect(document.documentElement.lang).toBe('ca-valencia');
     expect(document.title).toBe('Salva Romero — Desenvolupador frontend');
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Treballs seleccionats');
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain(
+      'formularis que es generen',
+    );
   });
 
   it('applies the chosen theme to the document element', async () => {
