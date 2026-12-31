@@ -3,19 +3,241 @@
   display: block;
 }
 
-/* The blossom layer sits behind everything inside the page. */
-main {
+.journey {
   position: relative;
   z-index: 1;
 }
 
-.scroll-progress {
+.journey__viewport {
+  position: relative;
+}
+
+.journey__track {
+  position: relative;
+  z-index: 1;
+}
+
+.story-rail {
+  display: none;
+}
+
+.ink-thread {
   position: fixed;
   inset: 0 0 auto;
-  height: 1px;
+  height: 2.75rem;
   z-index: 100;
+  pointer-events: none;
+}
+
+.ink-thread__line {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
   background: var(--shu);
   transform-origin: 0 50%;
-  transform: scaleX(0);
+  transform: scaleX(var(--thread-progress, 0));
   will-change: transform;
+}
+
+/* The leading tip: a line at rest, an open vermilion enso while travelling. */
+.ink-thread__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  width: calc(2.6rem - var(--thread-morph, 0) * 1.35rem);
+  height: calc(2px + var(--thread-morph, 0) * 1.125rem);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent calc(var(--thread-morph, 0) * 0.36rem),
+    var(--shu) calc(var(--thread-morph, 0) * 0.56rem)
+  );
+  transform-origin: 50% 50%;
+  transform: translate3d(
+      calc(var(--thread-progress, 0) * 100vw),
+      calc(var(--thread-morph, 0) * 0.55rem),
+      0
+    )
+    translateX(-100%) rotate(calc(var(--thread-spin, 0) * 1deg));
+  will-change: transform, width, height;
+}
+
+:host-context(html.is-horizontal) .ink-thread__marker {
+  display: block;
+}
+
+/* ==========================================================================
+   Horizontal journey (enabled by App after checking reduced motion)
+   ========================================================================== */
+
+.journey.is-horizontal {
+  height: calc(var(--journey-viewport, 100svh) + var(--journey-distance, 0px));
+}
+
+.journey.is-horizontal .journey__viewport {
+  position: sticky;
+  top: 0;
+  height: var(--journey-viewport, 100svh);
+  overflow: hidden;
+  overflow: clip;
+  perspective: clamp(1200px, 140vw, 2000px);
+  perspective-origin: 50% 46%;
+  z-index: 1;
+}
+
+.journey.is-horizontal .journey__track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  height: 100%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.journey.is-horizontal .journey__panel {
+  position: relative;
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100%;
+  min-width: 0;
+  opacity: var(--scene-opacity, 1);
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  transform: translate3d(0, 0, var(--scene-tz, 0px)) rotateY(var(--scene-ry, 0deg))
+    scale(var(--scene-scale, 1));
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.journey.is-horizontal .journey__panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.journey.is-horizontal .journey__panel > section {
+  transform: translate3d(0, 0, calc(var(--scene-focus, 1) * 42px));
+}
+
+.journey.is-horizontal .journey__panel--ending app-contact {
+  transform: translate3d(0, 0, calc(var(--scene-focus, 1) * 42px));
+}
+
+.journey.is-horizontal .journey__panel--ending {
+  background: var(--paper-raised);
+}
+
+.journey.is-horizontal .story-rail {
+  position: fixed;
+  top: 50%;
+  right: clamp(0.55rem, 2vw, 1.6rem);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.story-rail__item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+  opacity: 0.62;
+  cursor: pointer;
+  transition:
+    opacity 0.5s var(--ease),
+    color 0.5s var(--ease);
+}
+
+.story-rail__item:hover,
+.story-rail__item:focus-visible {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.story-rail__mark {
+  display: block;
+  width: 1rem;
+  height: 1px;
+  background: currentColor;
+  transition:
+    width 0.6s var(--ease),
+    background-color 0.6s var(--ease);
+}
+
+.story-rail__label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  transition:
+    max-width 0.5s var(--ease),
+    opacity 0.35s var(--ease);
+}
+
+.story-rail__item:is(.is-active, :hover, :focus-visible) .story-rail__label {
+  max-width: 8rem;
+  opacity: 1;
+}
+
+.story-rail__item.is-active {
+  color: var(--shu);
+  opacity: 1;
+}
+
+.story-rail__item.is-active .story-rail__mark {
+  width: 2.6rem;
+  background: var(--shu);
+}
+
+/* The rail sits in the right margin; on narrower desktops the numbers suffice. */
+@media (max-width: 1499px) {
+  .story-rail__label {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .journey.is-horizontal .story-rail {
+    top: auto;
+    right: auto;
+    bottom: max(0.8rem, env(safe-area-inset-bottom));
+    left: 50%;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.3rem;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: var(--veil);
+    box-shadow: 0 12px 30px -20px rgba(25, 24, 20, 0.55);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
+    backdrop-filter: blur(14px) saturate(115%);
+    transform: translateX(-50%);
+  }
+
+  .story-rail__item {
+    gap: 0;
+    padding: 0.45rem 0.62rem;
+    border-radius: 999px;
+    opacity: 0.65;
+  }
+
+  .story-rail__mark {
+    display: none;
+  }
+
+  .story-rail__item.is-active {
+    background: var(--shu);
+    color: var(--paper-raised);
+    opacity: 1;
+  }
 }

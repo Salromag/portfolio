@@ -1,17 +1,49 @@
 <a class="skip-link" href="#main">{{ i18n.content().ui.skipToContent }}</a>
 
-<div class="scroll-progress" aria-hidden="true" [style.transform]="'scaleX(' + progress() + ')'"></div>
+<div
+  class="ink-thread"
+  aria-hidden="true"
+  [style.--thread-progress]="progress()"
+  [style.--thread-morph]="threadMorph()"
+  [style.--thread-spin]="threadSpin()"
+>
+  <span class="ink-thread__line"></span>
+  <span class="ink-thread__marker"></span>
+</div>
 
 <app-ink-layer />
 
 <app-site-header />
 
-<main id="main">
-  <app-hero />
-  <app-about />
-  <app-work />
-  <app-skills />
-  <app-contact />
-</main>
+<div class="journey" #journey>
+  <nav class="story-rail" [attr.aria-label]="i18n.content().ui.chapters">
+    @for (chapter of chapters(); track chapter.href; let i = $index) {
+      <button
+        type="button"
+        class="story-rail__item"
+        [class.is-active]="i === activeChapter()"
+        [attr.aria-current]="i === activeChapter() ? 'step' : null"
+        [attr.aria-label]="(i + 1).toString().padStart(2, '0') + ' — ' + chapter.label"
+        [attr.title]="chapter.label"
+        (click)="goToChapter(i)"
+      >
+        <span class="story-rail__num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+        <span class="story-rail__mark" aria-hidden="true"></span>
+        <span class="story-rail__label">{{ chapter.label }}</span>
+      </button>
+    }
+  </nav>
 
-<app-site-footer />
+  <div class="journey__viewport" #viewport>
+    <main id="main" class="journey__track" #track>
+      <app-hero class="journey__panel" />
+      <app-about class="journey__panel" />
+      <app-work class="journey__panel" />
+      <app-skills class="journey__panel" />
+      <div class="journey__panel journey__panel--ending" id="contacto">
+        <app-contact />
+        <app-site-footer />
+      </div>
+    </main>
+  </div>
+</div>

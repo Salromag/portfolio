@@ -1,4 +1,5 @@
 @use './styles/brush';
+@use './styles/journey';
 
 /* ==========================================================================
    間 — ma · design tokens
@@ -34,10 +35,11 @@
   --ink-mark: rgba(25, 24, 20, 0.08);
 
   /* type */
-  --font-display: 'Yuji Boku', 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho',
-    'Times New Roman', serif;
-  --font-body: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', system-ui, -apple-system,
-    'Segoe UI', sans-serif;
+  --font-display:
+    'Yuji Boku', 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', 'Times New Roman', serif;
+  --font-body:
+    'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --step--1: clamp(0.78rem, 0.75rem + 0.12vw, 0.86rem);

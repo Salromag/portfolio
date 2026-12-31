@@ -22,23 +22,17 @@
 
 .skills__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--hair);
   border-block: 1px solid var(--hair);
 }
 
 .skill {
   position: relative;
   padding: clamp(1.5rem, 3vw, 2.35rem);
+  background: var(--paper);
   transition: background-color 0.5s var(--ease);
-}
-
-/* Hairlines drawn per cell so the grid never shows as an empty slab. */
-.skill:nth-child(even) {
-  border-left: 1px solid var(--hair);
-}
-
-.skill:nth-child(n + 3) {
-  border-top: 1px solid var(--hair);
 }
 
 .skill:hover {
@@ -56,7 +50,7 @@
 }
 
 .skill__title {
-  font-size: var(--step-2);
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
   padding-right: 3rem;
 }
 
@@ -88,27 +82,21 @@
   opacity: 0.55;
 }
 
+@media (max-width: 1000px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 860px) {
   .skills__head {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
-
-  .skills__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .skill:nth-child(even) {
-    border-left: 0;
-  }
-
-  .skill:nth-child(n + 2) {
-    border-top: 1px solid var(--hair);
-  }
 }
 
-@media (max-width: 420px) {
-  .skill__list {
+@media (max-width: 640px) {
+  .skills__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

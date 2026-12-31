@@ -75,6 +75,7 @@ export interface PortfolioContent {
     themeDark: string;
     themeLight: string;
     workTabs: string;
+    chapters: string;
   };
   hero: {
     kicker: string;
@@ -155,7 +156,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
     meta: {
       title: 'Salva Romero — Desarrollador frontend',
       description:
-        'Salva Romero, desarrollador frontend con diez años de experiencia en Angular, formularios dinámicos y librerías open source publicadas en npm.',
+        'Salva Romero, desarrollador frontend: Angular, librerías open source en npm, IA aplicada a negocios y consultoría de seguridad web.',
     },
     place: 'Valencia, ES',
     nav: [
@@ -174,12 +175,13 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       themeDark: 'Activar tema oscuro',
       themeLight: 'Activar tema claro',
       workTabs: 'Categorías de trabajos',
+      chapters: 'Capítulos',
     },
     hero: {
       kicker: 'Desarrollador frontend — Valencia, ES',
       nameKana: 'サルバ・ロメロ',
       tagline: 'Interfaces que respiran.',
-      lead: 'Diez años construyendo producto digital con criterio: menos ruido, más intención. Trabajo entre Figma y el navegador cuidando tipografía, accesibilidad y rendimiento, y mantengo varias librerías de Angular publicadas en npm.',
+      lead: 'Diez años construyendo producto digital con criterio: menos ruido, más intención. Trabajo entre el diseño y el navegador cuidando tipografía, accesibilidad y rendimiento, mantengo varias librerías de Angular publicadas en npm, ayudo a negocios a implantar IA y hago consultoría y asesoramiento en seguridad web.',
       ctaWork: 'Ver trabajos',
       ctaContact: 'Hablemos',
       scroll: 'Desliza',
@@ -192,14 +194,14 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       title: 'Menos ruido, más intención.',
       paragraphs: [
         'Soy Salva Romero, desarrollador frontend con diez años de experiencia. Empecé haciendo webs a mano, sin librerías, y sigo con la misma idea: que el contenido se lea claro y sin ruido.',
-        'Hoy trabajo sobre todo con Angular, diseño de arquitectura web microfrontends y aplicaciones monolíticas, sistemas de diseño y accesibilidad, Me gusta estar al día, aunque con criterio. Y cuando diseño y código comparten mesa, es cuando mejor trabajo.',
+        'Me especializo en construir páginas web desde cero, atendiendo a las necesidades del cliente, así como en su diseño, desde una idea hasta que todo está desplegado en su dominio. También implanto IA en negocios: automatizo procesos, integro asistentes y construyo herramientas que ahorran tiempo real. Y hago consultoría y asesoramiento en seguridad de páginas web. Me gusta estar al día, aunque con criterio. Y cuando diseño y código comparten mesa, es cuando mejor trabajo.',
         'Y fuera del código, me pierden las motos y el diseño japonés.',
       ],
       factsLabel: 'Datos rápidos',
       facts: [
         { label: 'Base', value: 'Valencia, ES' },
         { label: 'Experiencia', value: '10 años' },
-        { label: 'Enfoque', value: 'Angular · Librerías' },
+        { label: 'Enfoque', value: 'Angular · IA · Seguridad web' },
         { label: 'Estado', value: 'Abierto a proyectos' },
       ],
     },
@@ -270,7 +272,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       kanji: '道具',
       vertical: 'どうぐ',
       title: 'Con qué trabajo',
-      note: 'Un oficio, cuatro cajones. Lo que uso a diario y lo que defiendo en cada entrega.',
+      note: 'Un oficio, seis cajones. Lo que uso a diario y lo que defiendo en cada entrega.',
       groups: [
         {
           kanji: '言語',
@@ -285,12 +287,39 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
         {
           kanji: '道具',
           title: 'Herramientas',
-          items: ['Git', 'npm', 'Vite', 'Storybook', 'Playwright', 'Figma'],
+          items: ['Git', 'npm', 'Vite', 'Storybook', 'Playwright'],
+        },
+        {
+          kanji: '匠',
+          title: 'Diseño y web',
+          items: [
+            'Diseño de marca',
+            'Webs personalizadas',
+            'Identidad visual',
+            'Diseño responsive',
+          ],
         },
         {
           kanji: '作法',
-          title: 'Buenas prácticas',
-          items: ['Accesibilidad WCAG AA', 'Core Web Vitals', 'Versionado semántico', 'Testing'],
+          title: 'Calidad y seguridad',
+          items: [
+            'Seguridad web',
+            'Consultoría y asesoramiento',
+            'Accesibilidad WCAG AA',
+            'Core Web Vitals',
+            'Versionado semántico',
+            'Testing',
+          ],
+        },
+        {
+          kanji: '智',
+          title: 'IA en negocios',
+          items: [
+            'Automatización',
+            'Asistentes',
+            'Mejora de procesos',
+            'Digitalización de empresas',
+          ],
         },
       ],
     },
@@ -299,7 +328,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       kanji: '連絡',
       vertical: 'れんらく',
       title: 'Hablemos.',
-      lead: '¿Tienes un proyecto, una idea a medio dibujar o una duda sobre alguna de mis librerías? Escríbeme: leo todo.',
+      lead: '¿Tienes un proyecto, una idea a medio dibujar, quieres implantar IA o necesitas una consultoría de seguridad web? Escríbeme: leo todo.',
       mailLabel: 'Escríbeme a',
       socialsLabel: 'Encuéntrame en',
       note: 'Respondo en 24–48 h. Sin formalidades.',
@@ -315,7 +344,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
     meta: {
       title: 'Salva Romero — Frontend developer',
       description:
-        'Salva Romero, a frontend developer with ten years of experience in Angular, dynamic forms and open-source libraries published on npm.',
+        'Salva Romero, frontend developer: Angular, open-source npm libraries, practical AI for businesses and web security consulting.',
     },
     place: 'Valencia, Spain',
     nav: [
@@ -334,12 +363,13 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       themeDark: 'Switch to dark theme',
       themeLight: 'Switch to light theme',
       workTabs: 'Work categories',
+      chapters: 'Chapters',
     },
     hero: {
       kicker: 'Frontend developer',
       nameKana: 'サルバ・ロメロ',
       tagline: 'Interfaces that breathe.',
-      lead: 'Ten years building digital product with intent: less noise, more purpose. I work between Figma and the browser caring about typography, accessibility and performance — and I maintain a handful of Angular libraries published on npm.',
+      lead: 'Ten years building digital product with intent: less noise, more purpose. I work between design and the browser caring about typography, accessibility and performance, I maintain several Angular libraries published on npm, I help businesses put AI to practical use, and I provide web security consulting and advice.',
       ctaWork: 'See the work',
       ctaContact: "Let's talk",
       scroll: 'Scroll',
@@ -352,14 +382,14 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       title: 'Less noise, more intent.',
       paragraphs: [
         'I’m Salva Romero, a frontend developer with ten years of experience. I started out building websites by hand, without libraries, and I still hold on to the same idea: content should read clearly and without noise.',
-        'Today I mainly work with Angular, web architecture design for microfrontends and monolithic applications, design systems, and accessibility. I like staying up to date, but with judgement. And when design and code share the same table, that’s when I do my best work.',
+        'I specialize in building websites from scratch, tailored to the client’s needs, as well as in their design — from an idea until everything is deployed on their own domain. I also implement AI for businesses: I automate processes, integrate assistants and build tools that save real time. I also provide consulting and advice on website security. I like staying up to date, but with judgement. And when design and code share the same table, that’s when I do my best work.',
         'And outside of code, motorcycles and Japanese design are my weakness.',
       ],
       factsLabel: 'Quick facts',
       facts: [
         { label: 'Based in', value: 'Valencia, ES' },
         { label: 'Experience', value: '10 years' },
-        { label: 'Focus', value: 'Angular · Libraries' },
+        { label: 'Focus', value: 'Angular · AI · Web security' },
         { label: 'Status', value: 'Open to work' },
       ],
     },
@@ -430,7 +460,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       kanji: '道具',
       vertical: 'どうぐ',
       title: 'What I work with',
-      note: 'One craft, four drawers. What I use daily and what I stand behind on every delivery.',
+      note: 'One craft, six drawers. What I use daily and what I stand behind on every delivery.',
       groups: [
         {
           kanji: '言語',
@@ -445,12 +475,29 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
         {
           kanji: '道具',
           title: 'Tooling',
-          items: ['Git', 'npm', 'Vite', 'Storybook', 'Playwright', 'Figma'],
+          items: ['Git', 'npm', 'Vite', 'Storybook', 'Playwright'],
+        },
+        {
+          kanji: '匠',
+          title: 'Design & web',
+          items: ['Brand design', 'Custom websites', 'Visual identity', 'Responsive design'],
         },
         {
           kanji: '作法',
-          title: 'Craft',
-          items: ['WCAG AA accessibility', 'Core Web Vitals', 'Semantic versioning', 'Testing'],
+          title: 'Quality & security',
+          items: [
+            'Web security',
+            'Consulting & advisory',
+            'WCAG AA accessibility',
+            'Core Web Vitals',
+            'Semantic versioning',
+            'Testing',
+          ],
+        },
+        {
+          kanji: '智',
+          title: 'AI for business',
+          items: ['Automation', 'Assistants', 'Process improvement', 'Business digitalisation'],
         },
       ],
     },
@@ -459,7 +506,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       kanji: '連絡',
       vertical: 'れんらく',
       title: "Let's talk.",
-      lead: 'Got a project, a half-drawn idea, or a question about one of my libraries? Write to me — I read everything.',
+      lead: 'Got a project, a half-drawn idea, want to bring AI into your business or need a web security consultation? Write to me — I read everything.',
       mailLabel: 'Email me at',
       socialsLabel: 'Find me on',
       note: 'I reply within 24–48 h. No formalities needed.',
@@ -475,7 +522,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
     meta: {
       title: 'Salva Romero — Desenvolupador frontend',
       description:
-        'Salva Romero, desenvolupador frontend amb deu anys d’experiència en Angular, formularis dinàmics i llibreries open source publicades en npm.',
+        'Salva Romero, desenvolupador frontend: Angular, llibreries open source en npm, IA aplicada a negocis i consultoria de seguretat web.',
     },
     place: 'València, ES',
     nav: [
@@ -494,13 +541,13 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       themeDark: 'Activar tema fosc',
       themeLight: 'Activar tema clar',
       workTabs: 'Categories de treballs',
+      chapters: 'Capítols',
     },
     hero: {
       kicker: 'Desenvolupador frontend — València, ES',
       nameKana: 'サルバ・ロメロ',
       tagline: 'Interfícies que respiren.',
-      lead:
-        'Deu anys construint producte digital amb criteri: menys soroll, més intenció. Treballe entre Figma i el navegador cuidant tipografia, accessibilitat i rendiment, i mantinc diverses llibreries d’Angular publicades en npm.',
+      lead: 'Deu anys construint producte digital amb criteri: menys soroll, més intenció. Treballe entre el disseny i el navegador cuidant tipografia, accessibilitat i rendiment, mantinc diverses llibreries d’Angular publicades en npm, ajude negocis a implantar IA i faig consultoria i assessorament en seguretat web.',
       ctaWork: 'Vore treballs',
       ctaContact: 'Parlem',
       scroll: 'Llisca',
@@ -513,14 +560,14 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       title: 'Menys soroll, més intenció.',
       paragraphs: [
         'Sóc Salva Romero, desenvolupador frontend amb deu anys d’experiència. Vaig començar maquetant llocs a mà i he acabat construint aplicacions Angular, sistemes de disseny i llibreries que altres equips instal·len des de npm.',
-        'M’especialitze en Angular i en disseny de components: APIs que no necessiten manual, formularis que es generen a partir d’un esquema i paquets que es publiquen amb versionat semàntic.',
+        'M’especialitze a construir pàgines web des de zero, atenent les necessitats del client, així com en el seu disseny, des d’una idea fins que tot està desplegat en el seu domini. També implante IA en negocis: automatitze processos, integre assistents i construïsc ferramentes que estalvien temps real. I faig consultoria i assessorament en seguretat de pàgines web.',
         'Treballe bé on disseny i codi comparteixen taula: revise, documente i deixe el projecte millor de com el vaig trobar.',
       ],
       factsLabel: 'Dades ràpides',
       facts: [
         { label: 'Base', value: 'València, ES' },
         { label: 'Experiència', value: '10 anys' },
-        { label: 'Enfocament', value: 'Angular · Llibreries' },
+        { label: 'Enfocament', value: 'Angular · IA · Seguretat web' },
         { label: 'Estat', value: 'Obert a projectes' },
       ],
     },
@@ -591,7 +638,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       kanji: '道具',
       vertical: 'どうぐ',
       title: 'Amb què treballe',
-      note: 'Un ofici, quatre calaixos. El que use a diari i el que defense en cada entrega.',
+      note: 'Un ofici, sis calaixos. El que use a diari i el que defense en cada entrega.',
       groups: [
         {
           kanji: '言語',
@@ -606,12 +653,39 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
         {
           kanji: '道具',
           title: 'Ferramentes',
-          items: ['Git', 'npm', 'Vite', 'Storybook', 'Playwright', 'Figma'],
+          items: ['Git', 'npm', 'Vite', 'Storybook', 'Playwright'],
+        },
+        {
+          kanji: '匠',
+          title: 'Disseny i web',
+          items: [
+            'Disseny de marca',
+            'Webs personalitzades',
+            'Identitat visual',
+            'Disseny responsive',
+          ],
         },
         {
           kanji: '作法',
-          title: 'Bones pràctiques',
-          items: ['Accessibilitat WCAG AA', 'Core Web Vitals', 'Versionat semàntic', 'Proves'],
+          title: 'Qualitat i seguretat',
+          items: [
+            'Seguretat web',
+            'Consultoria i assessorament',
+            'Accessibilitat WCAG AA',
+            'Core Web Vitals',
+            'Versionat semàntic',
+            'Proves',
+          ],
+        },
+        {
+          kanji: '智',
+          title: 'IA en negocis',
+          items: [
+            'Automatització',
+            'Assistents',
+            'Millora de processos',
+            'Digitalització d’empreses',
+          ],
         },
       ],
     },
@@ -620,7 +694,7 @@ export const CONTENT: Record<Lang, PortfolioContent> = {
       kanji: '連絡',
       vertical: 'れんらく',
       title: 'Parlem.',
-      lead: 'Tens un projecte, una idea a mig dibuixar o un dubte sobre alguna de les meues llibreries? Escriu-me: ho llisc tot.',
+      lead: 'Tens un projecte, una idea a mig dibuixar, vols implantar IA o necessites una consultoria de seguretat web? Escriu-me: ho llisc tot.',
       mailLabel: 'Escriu-me a',
       socialsLabel: 'Troba’m en',
       note: 'Respong en 24–48 h. Sense formalitats.',
