@@ -66,7 +66,17 @@ describe('App', () => {
     TestBed.inject(LanguageService).set('es');
     await fixture.whenStable();
 
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('IA en negocios');
+    const content = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(content).toContain('IA en negocios');
+    expect(content).toContain('Mejora de procesos');
+    expect(content).toContain('Digitalización de empresas');
+    expect(content).toContain('Diseño de marca');
+    expect(content).toContain('Webs personalizadas');
+    expect(content).toContain('Seguridad web');
+    expect(content).toContain('Consultoría y asesoramiento');
+    expect(content).not.toContain('Figma');
+    expect(content).not.toContain('Integración de LLM');
+    expect(content).not.toContain('RAG');
   });
 
   it('switches the whole page when the language changes', async () => {

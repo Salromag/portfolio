@@ -171,7 +171,7 @@ html.is-horizontal .skills__head {
   margin-bottom: clamp(1rem, 2.8vh, 2rem);
 }
 
-@media (max-height: 780px) and (min-width: 901px) {
+@media (max-height: 1100px) and (min-width: 641px) {
   html.is-horizontal .skills__head {
     margin-bottom: clamp(0.75rem, 1.8vh, 1.25rem);
   }
@@ -258,7 +258,6 @@ html.is-horizontal .journey__panel--ending .foot__inner {
   }
 
   html.is-horizontal .journey__panel--ending .contact__pattern {
-    height: 36px;
-    margin-top: 0.75rem;
+    display: none;
   }
 }

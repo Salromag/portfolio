@@ -2,8 +2,8 @@
 
 Portfolio personal trilingüe (ES / EN / VAL) de **Salva Romero**, desarrollador frontend con diez años de
 experiencia en Angular, formularios dinámicos, librerías open source e implantación de IA en
-negocios. Estética japonesa de tinta y pincel: papel washi, sumi, un único acento bermellón y un
-enso dibujado a trazo.
+negocios, además de consultoría y asesoramiento en seguridad web. Estética japonesa de tinta y
+pincel: papel washi, sumi, un único acento bermellón y un enso dibujado a trazo.
 
 Construido con **Angular 22**, componentes standalone y signals. Sin librerías de UI, sin
 frameworks de CSS: solo SCSS con design tokens.
@@ -198,7 +198,7 @@ src/
       │  └─ enso.path.ts           trazo generado (no editar a mano)
       ├─ about/                    biografía + datos rápidos
       ├─ work/                     pestañas + lista editorial de proyectos
-      ├─ skills/                   cinco grupos de herramientas e IA
+      ├─ skills/                   seis grupos: herramientas, diseño, IA y seguridad
       └─ contact/                  email, redes y banda seigaiha 青海波
 tools/
 ├─ enso-gen.mjs                    genera el trazo del enso
@@ -307,7 +307,7 @@ cada entrada elige forma, posición (en % del documento), tamaño, profundidad y
 - `prefers-reduced-motion`: desactiva el viaje horizontal y las animaciones; el documento vuelve
   al flujo vertical, sin sección fija ni transforms 3D.
 - Contraste de texto principal 13:1 sobre el papel.
-- Bundle inicial ≈ 231 kB (~62 kB comprimido); sin dependencias en runtime más allá de Angular.
+- Bundle inicial ≈ 232 kB (~62 kB comprimido); sin dependencias en runtime más allá de Angular.
 
 ---
 
